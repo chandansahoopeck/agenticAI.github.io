@@ -1,0 +1,2779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Engineering Mastery — Complete Field Guide</title>
+<style>
+:root {
+--ink: #0d1117;
+--ink-soft: #24292f;
+--ink-muted: #57606a;
+--surface: #ffffff;
+--surface-2: #f6f8fa;
+--surface-3: #eaeef2;
+--accent: #1a56db;
+--accent-soft: #dbeafe;
+--accent-glow: #3b82f6;
+--green: #1a7f37;
+--green-soft: #dcfce7;
+--amber: #9a6700;
+--amber-soft: #fef9c3;
+--red: #cf222e;
+--red-soft: #fee2e2;
+--purple: #6e40c9;
+--purple-soft: #ede9fe;
+--orange: #bc4c00;
+--orange-soft: #ffedd5;
+--border: #d0d7de;
+--border-soft: #eaeef2;
+--mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+--sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+--radius: 8px;
+--radius-lg: 12px;
+--shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+--shadow: 0 4px 12px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.05);
+--shadow-lg: 0 12px 32px rgba(0,0,0,.1), 0 4px 8px rgba(0,0,0,.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+font-family: var(--sans);
+background: var(--ink);
+color: var(--surface);
+line-height: 1.6;
+font-size: 15px;
+}
+
+/* ── HERO ── */
+.hero {
+background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #1c2433 100%);
+border-bottom: 1px solid #30363d;
+padding: 60px 32px 48px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.hero::before {
+content: '';
+position: absolute;
+inset: 0;
+background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(26,86,219,.15) 0%, transparent 70%);
+pointer-events: none;
+}
+.hero-badge {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+background: rgba(26,86,219,.15);
+border: 1px solid rgba(59,130,246,.3);
+color: #93c5fd;
+border-radius: 100px;
+padding: 4px 14px;
+font-size: 12px;
+font-weight: 600;
+letter-spacing: .05em;
+text-transform: uppercase;
+margin-bottom: 20px;
+}
+.hero h1 {
+font-size: clamp(28px, 5vw, 52px);
+font-weight: 800;
+letter-spacing: -.02em;
+line-height: 1.1;
+color: #f0f6fc;
+margin-bottom: 16px;
+}
+.hero h1 span { color: var(--accent-glow); }
+.hero p {
+font-size: 17px;
+color: #8b949e;
+max-width: 640px;
+margin: 0 auto 32px;
+}
+.hero-stats {
+display: flex;
+justify-content: center;
+gap: 40px;
+flex-wrap: wrap;
+}
+.hero-stat { text-align: center; }
+.hero-stat .num { font-size: 28px; font-weight: 800; color: #f0f6fc; }
+.hero-stat .lbl { font-size: 12px; color: #8b949e; text-transform: uppercase; letter-spacing: .05em; }
+
+/* ── LAYOUT ── */
+.shell {
+display: grid;
+grid-template-columns: 280px 1fr;
+min-height: 100vh;
+max-width: 1400px;
+margin: 0 auto;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+background: #161b22;
+border-right: 1px solid #30363d;
+padding: 24px 16px;
+position: sticky;
+top: 0;
+height: 100vh;
+overflow-y: auto;
+scrollbar-width: thin;
+scrollbar-color: #30363d transparent;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: #30363d; border-radius: 4px; }
+
+.sidebar-title {
+font-size: 11px;
+font-weight: 700;
+letter-spacing: .08em;
+text-transform: uppercase;
+color: #8b949e;
+padding: 0 8px 12px;
+border-bottom: 1px solid #30363d;
+margin-bottom: 12px;
+}
+
+.phase-group { margin-bottom: 8px; }
+.phase-label {
+font-size: 10px;
+font-weight: 700;
+letter-spacing: .08em;
+text-transform: uppercase;
+color: #8b949e;
+padding: 4px 8px;
+margin-bottom: 2px;
+}
+
+.nav-item {
+display: flex;
+align-items: center;
+gap: 8px;
+padding: 7px 8px;
+border-radius: 6px;
+cursor: pointer;
+border: none;
+background: none;
+width: 100%;
+text-align: left;
+color: #cdd9e5;
+font-size: 13px;
+transition: all .15s;
+}
+.nav-item:hover { background: #1c2433; color: #f0f6fc; }
+.nav-item.active { background: rgba(26,86,219,.2); color: #79b8ff; }
+.nav-item .num {
+font-size: 10px;
+font-weight: 700;
+color: #6e7681;
+min-width: 18px;
+}
+.nav-item.active .num { color: #79b8ff; }
+
+/* ── MAIN ── */
+.main {
+background: var(--surface);
+color: var(--ink);
+}
+
+/* ── MODULE ── */
+.module {
+display: none;
+padding: 40px 48px;
+max-width: 900px;
+}
+.module.visible { display: block; }
+
+/* Module header */
+.module-header {
+margin-bottom: 36px;
+padding-bottom: 24px;
+border-bottom: 2px solid var(--border-soft);
+}
+.module-meta {
+display: flex;
+align-items: center;
+gap: 10px;
+margin-bottom: 12px;
+flex-wrap: wrap;
+}
+.tag {
+display: inline-flex;
+align-items: center;
+gap: 4px;
+padding: 3px 10px;
+border-radius: 100px;
+font-size: 11px;
+font-weight: 600;
+letter-spacing: .03em;
+text-transform: uppercase;
+}
+.tag-blue { background: #dbeafe; color: #1e40af; }
+.tag-green { background: #dcfce7; color: #166534; }
+.tag-amber { background: #fef9c3; color: #854d0e; }
+.tag-purple { background: #ede9fe; color: #5b21b6; }
+.tag-red { background: #fee2e2; color: #991b1b; }
+.tag-orange { background: #ffedd5; color: #9a3412; }
+
+.module-num {
+font-size: 12px;
+font-weight: 800;
+color: var(--ink-muted);
+letter-spacing: .05em;
+}
+.module h1 {
+font-size: 28px;
+font-weight: 800;
+color: var(--ink);
+line-height: 1.2;
+letter-spacing: -.02em;
+margin-bottom: 8px;
+}
+.module-subtitle {
+font-size: 16px;
+color: var(--ink-muted);
+line-height: 1.5;
+}
+
+/* Section headings */
+.module h2 {
+font-size: 18px;
+font-weight: 700;
+color: var(--ink);
+margin: 32px 0 12px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+.module h2::before {
+content: '';
+display: block;
+width: 3px;
+height: 18px;
+background: var(--accent);
+border-radius: 2px;
+flex-shrink: 0;
+}
+.module h3 {
+font-size: 15px;
+font-weight: 700;
+color: var(--ink-soft);
+margin: 20px 0 8px;
+}
+
+.module p { color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+.module ul, .module ol { padding-left: 20px; margin-bottom: 12px; }
+.module li { color: var(--ink-soft); margin-bottom: 4px; line-height: 1.6; }
+
+/* ── CODE BLOCKS ── */
+.code-block {
+background: #0d1117;
+border: 1px solid #30363d;
+border-radius: var(--radius);
+margin: 16px 0;
+overflow: hidden;
+}
+.code-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 10px 16px;
+background: #161b22;
+border-bottom: 1px solid #30363d;
+}
+.code-label {
+font-size: 12px;
+font-weight: 600;
+color: #8b949e;
+font-family: var(--mono);
+}
+.code-tag {
+font-size: 10px;
+padding: 2px 8px;
+border-radius: 100px;
+font-weight: 600;
+letter-spacing: .03em;
+}
+.code-tag.production { background: rgba(26,127,55,.2); color: #3fb950; border: 1px solid rgba(63,185,80,.2); }
+.code-tag.basic { background: rgba(26,86,219,.2); color: #79b8ff; border: 1px solid rgba(121,184,255,.2); }
+.code-tag.enterprise { background: rgba(110,64,201,.2); color: #d2a8ff; border: 1px solid rgba(210,168,255,.2); }
+
+.code-block pre {
+padding: 20px;
+overflow-x: auto;
+font-family: var(--mono);
+font-size: 13px;
+line-height: 1.6;
+color: #e6edf3;
+scrollbar-width: thin;
+scrollbar-color: #30363d transparent;
+}
+.code-block pre::-webkit-scrollbar { height: 4px; }
+.code-block pre::-webkit-scrollbar-thumb { background: #30363d; border-radius: 4px; }
+
+/* syntax colors */
+.kw { color: #ff7b72; }
+.fn { color: #d2a8ff; }
+.st { color: #a5d6ff; }
+.cm { color: #8b949e; font-style: italic; }
+.nm { color: #79c0ff; }
+.op { color: #ff7b72; }
+.nu { color: #79c0ff; }
+.cl { color: #ffa657; }
+
+/* ── CALLOUT BOXES ── */
+.callout {
+border-radius: var(--radius);
+padding: 16px 20px;
+margin: 20px 0;
+border-left: 4px solid;
+display: flex;
+gap: 12px;
+}
+.callout-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.callout-body { flex: 1; }
+.callout-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.callout-text { font-size: 14px; line-height: 1.6; }
+
+.callout.info { background: #f0f7ff; border-color: var(--accent); }
+.callout.info .callout-title { color: var(--accent); }
+.callout.info .callout-text { color: #1e3a5f; }
+
+.callout.warning { background: var(--amber-soft); border-color: #d97706; }
+.callout.warning .callout-title { color: #92400e; }
+.callout.warning .callout-text { color: #78350f; }
+
+.callout.success { background: var(--green-soft); border-color: var(--green); }
+.callout.success .callout-title { color: #14532d; }
+.callout.success .callout-text { color: #166534; }
+
+.callout.danger { background: var(--red-soft); border-color: var(--red); }
+.callout.danger .callout-title { color: #991b1b; }
+.callout.danger .callout-text { color: #7f1d1d; }
+
+.callout.enterprise { background: var(--purple-soft); border-color: var(--purple); }
+.callout.enterprise .callout-title { color: #4c1d95; }
+.callout.enterprise .callout-text { color: #3b0764; }
+
+/* ── COMPARISON TABLES ── */
+.compare-table {
+width: 100%;
+border-collapse: collapse;
+margin: 16px 0;
+font-size: 14px;
+border-radius: var(--radius);
+overflow: hidden;
+border: 1px solid var(--border);
+}
+.compare-table th {
+background: var(--surface-2);
+padding: 12px 16px;
+text-align: left;
+font-weight: 700;
+font-size: 12px;
+text-transform: uppercase;
+letter-spacing: .05em;
+color: var(--ink-muted);
+border-bottom: 1px solid var(--border);
+}
+.compare-table td {
+padding: 12px 16px;
+border-bottom: 1px solid var(--border-soft);
+vertical-align: top;
+color: var(--ink-soft);
+line-height: 1.5;
+}
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tr:hover td { background: var(--surface-2); }
+
+/* ── METRIC CARDS ── */
+.metrics-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+gap: 12px;
+margin: 16px 0;
+}
+.metric-card {
+background: var(--surface-2);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+padding: 16px;
+}
+.metric-card .val {
+font-size: 24px;
+font-weight: 800;
+color: var(--accent);
+line-height: 1;
+margin-bottom: 4px;
+}
+.metric-card .desc { font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+
+/* ── BUILD BOX ── */
+.build-box {
+background: linear-gradient(135deg, #0d1117, #161b22);
+border: 1px solid #30363d;
+border-radius: var(--radius-lg);
+padding: 24px;
+margin: 32px 0;
+position: relative;
+overflow: hidden;
+}
+.build-box::before {
+content: '⚡';
+position: absolute;
+right: 20px;
+top: 16px;
+font-size: 40px;
+opacity: .1;
+}
+.build-box .build-label {
+font-size: 11px;
+font-weight: 700;
+letter-spacing: .1em;
+text-transform: uppercase;
+color: #3fb950;
+margin-bottom: 8px;
+}
+.build-box h3 { color: #f0f6fc; font-size: 17px; margin-bottom: 8px; }
+.build-box p { color: #8b949e; font-size: 14px; margin: 0; }
+.build-steps { margin-top: 12px; }
+.build-step {
+display: flex;
+gap: 10px;
+align-items: flex-start;
+margin-bottom: 6px;
+}
+.build-step .step-num {
+min-width: 20px;
+height: 20px;
+border-radius: 50%;
+background: rgba(26,86,219,.3);
+color: #79b8ff;
+font-size: 11px;
+font-weight: 700;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+margin-top: 2px;
+}
+.build-step span { font-size: 13px; color: #cdd9e5; }
+
+/* ── TRADEOFF GRID ── */
+.tradeoff-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+margin: 16px 0;
+}
+.tradeoff-card {
+border-radius: var(--radius);
+padding: 16px;
+border: 1px solid;
+}
+.tradeoff-card.pros { background: var(--green-soft); border-color: #86efac; }
+.tradeoff-card.cons { background: var(--red-soft); border-color: #fca5a5; }
+.tradeoff-card h4 {
+font-size: 13px;
+font-weight: 700;
+margin-bottom: 8px;
+display: flex;
+align-items: center;
+gap: 6px;
+}
+.tradeoff-card.pros h4 { color: #14532d; }
+.tradeoff-card.cons h4 { color: #991b1b; }
+.tradeoff-card ul { padding-left: 14px; }
+.tradeoff-card li { font-size: 13px; margin-bottom: 3px; }
+.tradeoff-card.pros li { color: #166534; }
+.tradeoff-card.cons li { color: #7f1d1d; }
+
+/* ── ICPA CALLOUT ── */
+.icpa-box {
+background: linear-gradient(135deg, #1a1f2e, #1e2638);
+border: 1px solid rgba(79,70,229,.3);
+border-radius: var(--radius-lg);
+padding: 20px;
+margin: 20px 0;
+}
+.icpa-box .icpa-label {
+font-size: 10px;
+font-weight: 700;
+letter-spacing: .1em;
+text-transform: uppercase;
+color: #a78bfa;
+margin-bottom: 8px;
+}
+.icpa-box p { color: #c4b5fd; font-size: 14px; margin: 0; }
+
+/* business impact */
+.impact-row {
+display: grid;
+grid-template-columns: auto 1fr;
+gap: 0;
+margin: 16px 0;
+border: 1px solid var(--border);
+border-radius: var(--radius);
+overflow: hidden;
+}
+.impact-label {
+background: var(--surface-2);
+padding: 12px 16px;
+font-size: 12px;
+font-weight: 700;
+color: var(--ink-muted);
+text-transform: uppercase;
+letter-spacing: .05em;
+writing-mode: vertical-rl;
+text-orientation: mixed;
+transform: rotate(180deg);
+border-right: 1px solid var(--border);
+}
+.impact-content { padding: 16px; }
+.impact-content p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.impact-content p + p { margin-top: 8px; }
+
+/* divider */
+hr { border: none; border-top: 1px solid var(--border-soft); margin: 32px 0; }
+
+/* responsive */
+@media (max-width: 900px) {
+.shell { grid-template-columns: 1fr; }
+.sidebar { position: static; height: auto; }
+.module { padding: 24px 20px; }
+.tradeoff-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+<div class="hero-badge">🚀 Complete Field Guide</div>
+<h1>AI Engineering <span>Mastery</span><br>From Raw Data to Production</h1>
+<p>20 modules covering Data, LLMs, RAG, Agents, ML, and Production deployment — with real code, trade-offs, and enterprise patterns.</p>
+<div class="hero-stats">
+<div class="hero-stat"><div class="num">20</div><div class="lbl">Modules</div></div>
+<div class="hero-stat"><div class="num">80+</div><div class="lbl">Code Samples</div></div>
+<div class="hero-stat"><div class="num">5</div><div class="lbl">Phases</div></div>
+<div class="hero-stat"><div class="num">∞</div><div class="lbl">Production Patterns</div></div>
+</div>
+</div>
+
+<div class="shell">
+<!-- ══════════ SIDEBAR ══════════ -->
+<nav class="sidebar">
+<div class="sidebar-title">📚 All Modules</div>
+
+<div class="phase-group">
+<div class="phase-label">Phase 1 — Data Foundation</div>
+<button class="nav-item active" onclick="show(0)"><span class="num">01</span> Data Handling with Pandas</button>
+<button class="nav-item" onclick="show(1)"><span class="num">02</span> Data Cleaning & Prep</button>
+<button class="nav-item" onclick="show(2)"><span class="num">03</span> Text Processing</button>
+</div>
+
+<div class="phase-group">
+<div class="phase-label">Phase 2 — LLMs & Prompting</div>
+<button class="nav-item" onclick="show(3)"><span class="num">04</span> Embeddings Intuition</button>
+<button class="nav-item" onclick="show(4)"><span class="num">05</span> LLM Fundamentals</button>
+<button class="nav-item" onclick="show(5)"><span class="num">06</span> Prompt Engineering</button>
+<button class="nav-item" onclick="show(6)"><span class="num">07</span> Using GenAI APIs</button>
+<button class="nav-item" onclick="show(7)"><span class="num">08</span> Function Calling & Tools</button>
+</div>
+
+<div class="phase-group">
+<div class="phase-label">Phase 3 — RAG & Retrieval</div>
+<button class="nav-item" onclick="show(8)"><span class="num">09</span> RAG Fundamentals</button>
+<button class="nav-item" onclick="show(9)"><span class="num">10</span> Vector Databases</button>
+<button class="nav-item" onclick="show(10)"><span class="num">11</span> Building RAG Systems</button>
+<button class="nav-item" onclick="show(11)"><span class="num">12</span> AI Frameworks</button>
+</div>
+
+<div class="phase-group">
+<div class="phase-label">Phase 4 — ML for AI Engineers</div>
+<button class="nav-item" onclick="show(12)"><span class="num">13</span> ML Basics & Framing</button>
+<button class="nav-item" onclick="show(13)"><span class="num">14</span> Core ML Models</button>
+<button class="nav-item" onclick="show(14)"><span class="num">15</span> Model Evaluation</button>
+<button class="nav-item" onclick="show(15)"><span class="num">16</span> ML for AI Engineers</button>
+</div>
+
+<div class="phase-group">
+<div class="phase-label">Phase 5 — Production</div>
+<button class="nav-item" onclick="show(16)"><span class="num">17</span> Agentic Workflows</button>
+<button class="nav-item" onclick="show(17)"><span class="num">18</span> Evaluation & Optimization</button>
+<button class="nav-item" onclick="show(18)"><span class="num">19</span> Production Readiness</button>
+<button class="nav-item" onclick="show(19)"><span class="num">20</span> Capstone & Portfolio</button>
+</div>
+</nav>
+
+<!-- ══════════ MODULES ══════════ -->
+<main class="main">
+
+<!-- ═══════════════════════════════════════════
+MODULE 01 — Data Handling with Pandas
+═══════════════════════════════════════════════ -->
+<div class="module visible" id="m0">
+<div class="module-header">
+<div class="module-meta">
+<span class="module-num">MODULE 01</span>
+<span class="tag tag-blue">Foundation</span>
+<span class="tag tag-green">Data</span>
+</div>
+<h1>Data Handling with Pandas</h1>
+<p class="module-subtitle">Master the DataFrame — the universal currency of data work. Every ML pipeline, RAG ingestion system, and analytics job begins with loading and shaping data.</p>
+</div>
+
+<h2>Why Pandas</h2>
+<p>Pandas wraps NumPy arrays behind a SQL-like interface. It handles 90% of tabular data tasks in a single process. For data larger than RAM, you'll graduate to Polars, Dask, or Spark — but Pandas is where intuition develops.</p>
+
+<div class="metrics-grid">
+<div class="metric-card"><div class="val">~1B</div><div class="desc">rows comfortable in Polars</div></div>
+<div class="metric-card"><div class="val">~10M</div><div class="desc">rows comfortable in Pandas</div></div>
+<div class="metric-card"><div class="val">0 copy</div><div class="desc">reads via .query() filter</div></div>
+<div class="metric-card"><div class="val">5×</div><div class="desc">Polars speed vs Pandas avg</div></div>
+</div>
+
+<h2>Loading CSV & Excel</h2>
+<div class="code-block">
+<div class="code-header"><span class="code-label">pandas_load.py</span><span class="code-tag basic">Basic</span></div>
+<pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+<span class="cm"># ── CSV loading with production-grade options ──</span>
+df = pd.read_csv(
+<span class="st">"claims.csv"</span>,
+dtype={<span class="st">"claim_id"</span>: <span class="st">"string"</span>, <span class="st">"amount"</span>: <span class="st">"float32"</span>}, <span class="cm"># explicit types = less RAM</span>
+parse_dates=[<span class="st">"submitted_at"</span>, <span class="st">"resolved_at"</span>],
+na_values=[<span class="st">""</span>, <span class="st">"NULL"</span>, <span class="st">"N/A"</span>, <span class="st">"-"</span>],
+low_memory=<span class="kw">False</span>, <span class="cm"># prevent dtype guessing per chunk</span>
+encoding=<span class="st">"utf-8"</span>,
+)
+
+<span class="cm"># ── Excel: only read what you need ──</span>
+df_excel = pd.read_excel(
+<span class="st">"report.xlsx"</span>,
+sheet_name=<span class="st">"Q1"</span>,
+usecols=[<span class="st">"A"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>], <span class="cm"># skip unneeded columns = 3x less RAM</span>
+nrows=<span class="nu">5000</span>,
+)
+
+<span class="cm"># ── Chunked CSV for large files ──</span>
+chunks = []
+<span class="kw">for</span> chunk <span class="kw">in</span> pd.read_csv(<span class="st">"large.csv"</span>, chunksize=<span class="nu">50_000</span>):
+chunk = chunk[chunk[<span class="st">"status"</span>] == <span class="st">"open"</span>] <span class="cm"># filter early</span>
+chunks.append(chunk)
+df_large = pd.concat(chunks, ignore_index=<span class="kw">True</span>)</pre>
+</div>
+
+<h2>Filter, Sort, Group</h2>
+<div class="code-block">
+<div class="code-header"><span class="code-label">pandas_ops.py</span><span class="code-tag basic">Basic → Production</span></div>
+<pre><span class="cm"># ── FILTER ──</span>
+<span class="cm"># Boolean mask (fastest, vectorised)</span>
+open_claims = df[(df[<span class="st">"status"</span>] == <span class="st">"open"</span>) & (df[<span class="st">"amount"</span>] > <span class="nu">500</span>)]
+
+<span class="cm"># .query() — more readable, same speed</span>
+high_value = df.query(<span class="st">"amount > 1000 and case_type in ['DST','MDR']"</span>)
+
+<span class="cm"># ── SORT ──</span>
+df_sorted = df.sort_values(
+[<span class="st">"submitted_at"</span>, <span class="st">"amount"</span>],
+ascending=[<span class="kw">True</span>, <span class="kw">False</span>],
+na_position=<span class="st">"last"</span>,
+ignore_index=<span class="kw">True</span>,
+)
+
+<span class="cm"># ── GROUP + AGGREGATE ──</span>
+summary = df.groupby([<span class="st">"case_type"</span>, <span class="st">"status"</span>]).agg(
+count=(<span class="st">"claim_id"</span>, <span class="st">"count"</span>),
+avg_amount=(<span class="st">"amount"</span>, <span class="st">"mean"</span>),
+p95_amount=(<span class="st">"amount"</span>, <span class="kw">lambda</span> x: x.quantile(<span class="nu">0.95</span>)),
+days_to_resolve=(<span class="st">"resolve_days"</span>, <span class="st">"median"</span>),
+).reset_index()
+
+<span class="cm"># ── WINDOW / ROLLING (time series) ──</span>
+df[<span class="st">"rolling_7d_avg"</span>] = (
+df.set_index(<span class="st">"submitted_at"</span>)[<span class="st">"amount"</span>]
+.rolling(<span class="st">"7D"</span>).mean()
+.values
+)
+
+<span class="cm"># ── MERGE (SQL-style JOIN) ──</span>
+enriched = df.merge(
+customer_df,
+on=<span class="st">"customer_id"</span>,
+how=<span class="st">"left"</span>,
+validate=<span class="st">"m:1"</span>, <span class="cm"># assert no fan-out; raises on violation</span>
+)</pre>
+</div>
+
+<h2>Exploratory Data Analysis (EDA)</h2>
+<div class="code-block">
+<div class="code-header"><span class="code-label">eda.py</span><span class="code-tag basic">Analysis Pattern</span></div>
+<pre><span class="cm"># ── Shape and schema ──</span>
+<span class="fn">print</span>(df.shape) <span class="cm"># (rows, cols)</span>
+<span class="fn">print</span>(df.dtypes) <span class="cm"># catch object columns hiding numbers</span>
+<span class="fn">print</span>(df.memory_usage(deep=<span class="kw">True</span>).sum() / <span class="nu">1e6</span>, <span class="st">"MB"</span>)
+
+<span class="cm"># ── Missing value audit ──</span>
+missing = df.isnull().sum()
+missing_pct = (missing / <span class="fn">len</span>(df) * <span class="nu">100</span>).round(<span class="nu">2</span>)
+pd.DataFrame({<span class="st">"missing"</span>: missing, <span class="st">"pct"</span>: missing_pct}).query(<span class="st">"missing > 0"</span>)
+
+<span class="cm"># ── Numeric distributions ──</span>
+df.describe(percentiles=[.<span class="nu">25</span>, .<span class="nu">5</span>, .<span class="nu">75</span>, .<span class="nu">90</span>, .<span class="nu">95</span>, .<span class="nu">99</span>])
+
+<span class="cm"># ── Categorical cardinality ──</span>
+<span class="kw">for</span> col <span class="kw">in</span> df.select_dtypes(<span class="st">"object"</span>).columns:
+<span class="fn">print</span>(col, df[col].value_counts().head(<span class="nu">5</span>).to_dict())
+
+<span class="cm"># ── Correlation matrix ──</span>
+corr = df.select_dtypes(<span class="st">"number"</span>).corr()
+high_corr = corr.abs().unstack().sort_values(ascending=<span class="kw">False</span>)
+high_corr = high_corr[high_corr < <span class="nu">1.0</span>].head(<span class="nu">10</span>) <span class="cm"># top correlations</span></pre>
+</div>
+
+<h2>Production Patterns</h2>
+<div class="code-block">
+<div class="code-header"><span class="code-label">production_pandas.py</span><span class="code-tag production">Production</span></div>
+<pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> pandera <span class="kw">as</span> pa <span class="cm"># schema validation</span>
+
+<span class="cm"># ── Schema contract (run at ingestion) ──</span>
+schema = pa.DataFrameSchema({
+<span class="st">"claim_id"</span>: pa.Column(<span class="st">"string"</span>, nullable=<span class="kw">False</span>, unique=<span class="kw">True</span>),
+<span class="st">"amount"</span>: pa.Column(<span class="st">"float64"</span>, pa.Check.ge(<span class="nu">0</span>)),
+<span class="st">"case_type"</span>: pa.Column(<span class="st">"string"</span>, pa.Check.isin([<span class="st">"DST"</span>,<span class="st">"MDR"</span>,<span class="st">"MIN"</span>,<span class="st">"AER"</span>,<span class="st">"MER"</span>])),
+})
+
+<span class="kw">def</span> <span class="fn">load_validated</span>(path: <span class="cl">str</span>) -> pd.DataFrame:
+df = pd.read_csv(path, dtype_backend=<span class="st">"pyarrow"</span>) <span class="cm"># Arrow backend = 2x faster</span>
+<span class="kw">return</span> schema.validate(df, lazy=<span class="kw">True</span>) <span class="cm"># lazy=True collects all errors</span>
+
+<span class="cm"># ── Memory optimization for embeddings pipelines ──</span>
+<span class="kw">def</span> <span class="fn">optimize_dtypes</span>(df: pd.DataFrame) -> pd.DataFrame:
+<span class="kw">for</span> col <span class="kw">in</span> df.select_dtypes(<span class="st">"float64"</span>).columns:
+df[col] = pd.to_numeric(df[col], downcast=<span class="st">"float"</span>)
+<span class="kw">for</span> col <span class="kw">in</span> df.select_dtypes(<span class="st">"int64"</span>).columns:
+df[col] = pd.to_numeric(df[col], downcast=<span class="st">"integer"</span>)
+<span class="kw">for</span> col <span class="kw">in</span> df.select_dtypes(<span class="st">"object"</span>).columns:
+<span class="kw">if</span> df[col].nunique() / <span class="fn">len</span>(df) < <span class="nu">0.5</span>:
+df[col] = df[col].astype(<span class="st">"category"</span>) <span class="cm"># huge savings for enums</span>
+<span class="kw">return</span> df</pre>
+</div>
+
+<div class="callout enterprise">
+<div class="callout-icon">🏢</div>
+<div class="callout-body">
+<div class="callout-title">Enterprise Pattern: Polars for Scale</div>
+<div class="callout-text">At SanDisk/enterprise scale (firmware logs, sensor telemetry), migrate Pandas pipelines to <strong>Polars</strong>. Polars uses lazy evaluation, SIMD vectorization, and multi-threading by default. Drop-in <code>import polars as pl</code> for ETL jobs processing >100M rows. Polars is 5–20× faster and uses 50% less memory than Pandas on the same queries.</div>
+</div>
+</div>
+
+<h2>Trade-offs</h2>
+<div class="tradeoff-grid">
+<div class="tradeoff-card pros">
+<h4>✅ Advantages</h4>
+<ul>
+<li>Universal format — every tool reads DataFrames</li>
+<li>SQL-like operations without a database</li>
+<li>Rich ecosystem (matplotlib, sklearn, plotly)</li>
+<li>Excellent for iterative exploration</li>
+</ul>
+</div>
+<div class="tradeoff-card cons">
+<h4>⚠️ Trade-offs</h4>
+<ul>
+<li>Single-threaded by default</li>
+<li>Copies on most mutations (RAM hungry)</li>
+<li>No streaming — must fit in RAM</li>
+<li>Poor at nested/JSON data</li>
+</ul>
+</div>
+</div>
+
+<h2>Business Impact</h2>
+<div class="impact-row">
+<div class="impact-label">Impact</div>
+<div class="impact-content">
+<p>🏭 <strong>Data preparation consumes ~80% of an AI project's time.</strong> Engineers who can load, validate, and shape data quickly unblock the entire ML/LLM pipeline. At ICPA, clean tabular metadata (claim type, amount, date) fed the TF-IDF fast-path that handles ~65% of traffic at &lt;10ms — no LLM required. Pandas made that possible to prototype in hours.</p>
+<p>💰 Reducing data prep time from 5 days to 1 day on a team of 3 engineers at $100/hr = <strong>$4,800 per project cycle</strong>. Across 10 projects/year that's ~$48K recovered engineering time.</p>
+</div>
+</div>
+
+<div class="build-box">
+<div class="build-label">⚡ Build Project</div>
+<h3>Analyze a Real Insurance Claims Dataset</h3>
+<p>Use a public health insurance or auto claims CSV from Kaggle.</p>
+<div class="build-steps">
+<div class="build-step"><div class="step-num">1</div><span>Load with type enforcement and parse_dates</span></div>
+<div class="build-step"><div class="step-num">2</div><span>Run full EDA: missing%, cardinality, correlations</span></div>
+<div class="build-step"><div class="step-num">3</div><span>Group by claim type → average resolution time</span></div>
+<div class="build-step"><div class="step-num">4</div><span>Plot amount distribution per category (matplotlib)</span></div>
+<div class="build-step"><div class="step-num">5</div><span>Export validated parquet for downstream model use</span></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+MODULE 02 — Data Cleaning
+═══════════════════════════════════════════════ -->
+<div class="module" id="m1">
+<div class="module-header">
+<div class="module-meta">
+<span class="module-num">MODULE 02</span>
+<span class="tag tag-blue">Foundation</span>
+<span class="tag tag-amber">Critical</span>
+</div>
+<h1>Data Cleaning & Preparation</h1>
+<p class="module-subtitle">Garbage in, garbage out — still the most expensive truth in AI. A well-cleaned dataset beats a fancier model 90% of the time.</p>
+</div>
+
+<div class="callout info">
+<div class="callout-icon">💡</div>
+<div class="callout-body">
+<div class="callout-title">The Core Principle</div>
+<div class="callout-text">Andrew Ng's data-centric AI thesis: hold the model fixed, improve the data. In RAG systems this is even more pronounced — if the source documents are messy, the LLM will hallucinate "reasonable" completions for the garbage it retrieves.</div>
+</div>
+</div>
+
+<h2>Missing Values</h2>
+<div class="code-block">
+<div class="code-header"><span class="code-label">missing_values.py</span><span class="code-tag basic">Patterns</span></div>
+<pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="cm"># ── DETECT ──</span>
+<span class="cm"># Missing at Random (MAR) vs Not at Random (MNAR) matters!</span>
+missing_map = df.isnull()
+
+<span class="cm"># Check if missingness correlates with outcome</span>
+df[<span class="st">"amount_missing"</span>] = df[<span class="st">"amount"</span>].isnull().astype(<span class="cl">int</span>)
+correlation_with_label = df[[<span class="st">"amount_missing"</span>, <span class="st">"fraudulent"</span>]].corr()
+<span class="cm"># If corr > 0.1, missingness IS information → add indicator column!</span>
+
+<span class="cm"># ── STRATEGIES ──</span>
+
+<span class="cm"># 1. Drop — only if &gt;50% missing and no signal</span>
+df = df.dropna(subset=[<span class="st">"claim_id"</span>]) <span class="cm"># must-have columns</span>
+df = df.loc[:, df.isnull().mean() < <span class="nu">0.5</span>] <span class="cm"># drop cols &gt;50% missing</span>
+
+<span class="cm"># 2. Impute numeric — median safer than mean (outlier-robust)</span>
+<span class="kw">from</span> sklearn.impute <span class="kw">import</span> SimpleImputer, KNNImputer
+
+median_imp = SimpleImputer(strategy=<span class="st">"median"</span>)
+df[[<span class="st">"amount"</span>]] = median_imp.fit_transform(df[[<span class="st">"amount"</span>]])
+
+<span class="cm"># KNN imputation — uses neighboring rows (expensive but accurate)</span>
+knn_imp = KNNImputer(n_neighbors=<span class="nu">5</span>)
+df_imputed = knn_imp.fit_transform(df.select_dtypes(<span class="st">"number"</span>))
+
+<span class="cm"># 3. Impute categorical — mode or "UNKNOWN" sentinel</span>
+df[<span class="st">"case_type"</span>] = df[<span class="st">"case_type"</span>].fillna(<span class="st">"UNKNOWN"</span>)
+
+<span class="cm"># 4. Forward/backward fill — time series only!</span>
+df[<span class="st">"price"</span>] = df[<span class="st">"price"</span>].ffill().bfill()</pre>
+</div>
+
+<h2>Duplicates</h2>
+<div class="code-block">
+<div class="code-header"><span class="code-label">dedup.py</span><span class="code-tag production">Production</span></div>
+<pre><span class="cm"># ── Exact duplicates ──</span>
+dup_count = df.duplicated().sum()
+df = df.drop_duplicates()
+
+<span class="cm"># ── Subset duplicates (same ID, different timestamps) ──</span>
+<span class="cm"># Keep latest record for each claim_id</span>
+df = (
+df.sort_values(<span class="st">"updated_at"</span>, ascending=<span class="kw">False</span>)
+.drop_duplicates(subset=[<span class="st">"claim_id"</span>], keep=<span class="st">"first"</span>)
+)
+
+<span class="cm"># ── Fuzzy duplicates (near-matches in text) ──</span>
+<span class="kw">from</span> rapidfuzz <span class="kw">import</span> fuzz, process
+
+<span class="kw">def</span> <span class="fn">find_fuzzy_dupes</span>(series, threshold=<span class="nu">90</span>):
+items = series.tolist()
+dupes = []
+<span class="kw">for</span> i, item <span class="kw">in</span> <span class="fn">enumerate</span>(items):
+matches = process.extract(item, items[i+<span class="nu">1</span>:], scorer=fuzz.token_sort_ratio)
+<span class="kw">for</span> match, score, idx <span class="kw">in</span> matches:
+<span class="kw">if</span> score >= threshold:
+dupes.append((item, match, score))
+<span class="kw">return</span> dupes</pre>
+</div>
+
+<h2>Feature Engineering</h2>
+<div class="code-block">
+<div class="code-header"><span class="code-label">feature_eng.py</span><span class="code-tag production">Production</span></div>
+<pre><span class="cm"># ── Date features ──</span>
+df[<span class="st">"submit_hour"</span>] = df[<span class="st">"submitted_at"</span>].dt.hour
+df[<span class="st">"submit_dayofweek"</span>] = df[<span class="st">"submitted_at"</span>].dt.dayofweek
+df[<span class="st">"submit_is_weekend"</span>] = df[<span class="st">"submit_dayofweek"</span>].isin([<span class="nu">5</span>,<span class="nu">6</span>]).astype(<span class="cl">int</span>)
+df[<span class="st">"days_to_resolve"</span>] = (df[<span class="st">"resolved_at"</span>] - df[<span class="st">"submitted_at"</span>]).dt.days
+
+<span class="cm"># ── Log-transform skewed amounts (common in claims/finance) ──</span>
+df[<span class="st">"log_amount"</span>] = np.log1p(df[<span class="st">"amount"</span>]) <span class="cm"># log1p handles 0</span>
+
+<span class="cm"># ── Ratio features ──</span>
+df[<span class="st">"amount_vs_avg"</span>] = df[<span class="st">"amount"</span>] / df.groupby(<span class="st">"case_type"</span>)[<span class="st">"amount"</span>].transform(<span class="st">"mean"</span>)
+
+<span class="cm"># ── One-hot encoding ──</span>
+df = pd.get_dummies(df, columns=[<span class="st">"case_type"</span>], prefix=<span class="st">"type"</span>, drop_first=<span class="kw">True</span>)
+
+<span class="cm"># ── Target encoding (for high-cardinality categoricals) ──</span>
+<span class="kw">from</span> category_encoders <span class="kw">import</span> TargetEncoder
+enc = TargetEncoder(cols=[<span class="st">"region_code"</span>])
+df[<span class="st">"region_code_enc"</span>] = enc.fit_transform(df[<span class="st">"region_code"</span>], df[<span class="st">"fraudulent"</span>])
+
+<span class="cm"># ── Text length as feature (for LLM routing decisions) ──</span>
+df[<span class="st">"email_char_len"</span>] = df[<span class="st">"email_body"</span>].str.len()
+df[<span class="st">"email_word_count"</span>] = df[<span class="st">"email_body"</span>].str.split().str.len()</pre>
+</div>
+
+<div class="callout enterprise">
+<div class="callout-icon">🏢</div>
+<div class="callout-body">
+<div class="callout-title">Enterprise: Great Expectations for Data Contracts</div>
+<div class="callout-text">Production pipelines need data contracts enforced at every stage. Use <strong>Great Expectations</strong> or <strong>Pandera</strong> to define expectations (e.g., "amount is never negative", "case_type must be one of 5 values") and gate your ETL on them. Failed expectations trigger PagerDuty alerts, not silent garbage propagation into your RAG index.</div>
+</div>
+</div>
+
+<table class="compare-table">
+<tr><th>Missing Value Strategy</th><th>When to Use</th><th>Risk</th></tr>
+<tr><td><strong>Drop rows</strong></td><td>Key column missing; &lt;5% of data</td><td>Data loss; selection bias</td></tr>
+<tr><td><strong>Median fill</strong></td><td>Numeric, outliers present</td><td>Shrinks variance</td></tr>
+<tr><td><strong>KNN impute</strong></td><td>Structured numeric, &lt;30% missing</td><td>Slow; can leak neighbors</td></tr>
+<tr><td><strong>Sentinel "UNKNOWN"</strong></td><td>Categorical; missingness has meaning</td><td>Model must learn sentinel</td></tr>
+<tr><td><strong>Indicator + fill</strong></td><td>MNAR (missingness correlates with target)</td><td>Adds columns</td></tr>
+</table>
+
+<div class="build-box">
+<div class="build-label">⚡ Build Project</div>
+<h3>Clean a Messy Public Dataset</h3>
+<p>UCI ML Repo "Automobile" or Kaggle "House Prices" dataset — both have intentional mess.</p>
+<div class="build-steps">
+<div class="build-step"><div class="step-num">1</div><span>Audit: missing%, duplicate%, dtype mismatches</span></div>
+<div class="build-step"><div class="step-num">2</div><span>Apply appropriate imputation strategy per column</span></div>
+<div class="build-step"><div class="step-num">3</div><span>Engineer 3 new features (date parts, ratios, log-transform)</span></div>
+<div class="build-step"><div class="step-num">4</div><span>Write a Pandera schema to lock down the clean version</span></div>
+<div class="build-step"><div class="step-num">5</div><span>Export to parquet with dtypes preserved</span></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+MODULE 03 — Text Processing
+═══════════════════════════════════════════════ -->
+<div class="module" id="m2">
+<div class="module-header">
+<div class="module-meta">
+<span class="module-num">MODULE 03</span>
+<span class="tag tag-blue">Foundation</span>
+<span class="tag tag-green">NLP</span>
+</div>
+<h1>Text Processing Basics</h1>
+<p class="module-subtitle">Before embeddings and LLMs — understand what unstructured text looks like to a machine, and why cleaning it matters enormously for downstream quality.</p>
+</div>
+
+<h2>Why Text Cleaning Matters</h2>
+<p>Two documents that are semantically identical can have zero lexical overlap if one uses German umlauts, HTML entities, or inconsistent whitespace. Embeddings help, but clean input → better representations → better retrieval. In ICPA's German email pipeline, normalization of Umlauts (ä→ae, ö→oe) improved TF-IDF retrieval by ~12% on legacy email templates.</p>
+
+<h2>Tokenization, Stopwords, Normalization</h2>
+<div class="code-block">
+<div class="code-header"><span class="code-label">text_processing.py</span><span class="code-tag basic">Core NLP</span></div>
+<pre><span class="kw">import</span> re
+<span class="kw">import</span> unicodedata
+<span class="kw">import</span> spacy
+<span class="kw">from</span> nltk.tokenize <span class="kw">import</span> word_tokenize
+<span class="kw">from</span> nltk.corpus <span class="kw">import</span> stopwords
+<span class="kw">from</span> nltk.stem <span class="kw">import</span> WordNetLemmatizer
+
+<span class="cm"># ── Normalization pipeline ──</span>
+<span class="kw">def</span> <span class="fn">normalize_text</span>(text: <span class="cl">str</span>, lang: <span class="cl">str</span> = <span class="st">"english"</span>) -> <span class="cl">str</span>:
+<span class="cm"># 1. Unicode normalization (handles German ä ö ü ß)</span>
+text = unicodedata.normalize(<span class="st">"NFKD"</span>, text)
+
+<span class="cm"># 2. Lowercase</span>
+text = text.lower()
+
+<span class="cm"># 3. Remove HTML tags</span>
+text = re.sub(<span class="st">r"&lt;[^&gt;]+&gt;"</span>, <span class="st">" "</span>, text)
+
+<span class="cm"># 4. Remove URLs</span>
+text = re.sub(<span class="st">r"https?://\S+"</span>, <span class="st">" "</span>, text)
+
+<span class="cm"># 5. Remove special chars but keep sentence punctuation</span>
+text = re.sub(<span class="st">r"[^a-z0-9äöüß\s.,!?]"</span>, <span class="st">" "</span>, text)
+
+<span class="cm"># 6. Collapse whitespace</span>
+text = re.sub(<span class="st">r"\s+"</span>, <span class="st">" "</span>, text).strip()
+
+<span class="kw">return</span> text
+
+<span class="cm"># ── Tokenization ──</span>
+<span class="kw">def</span> <span class="fn">tokenize</span>(text: <span class="cl">str</span>) -> <span class="cl">list</span>[<span class="cl">str</span>]:
+<span class="kw">return</span> word_tokenize(text) <span class="cm"># handles punctuation as own tokens</span>
+
+<span class="cm"># ── Stopword removal ──</span>
+STOP_EN = <span class="fn">set</span>(stopwords.words(<span class="st">"english"</span>))
+STOP_DE = <span class="fn">set</span>(stopwords.words(<span class="st">"german"</span>))
+
+<span class="kw">def</span> <span class="fn">remove_stopwords</span>(tokens: <span class="cl">list</span>[<span class="cl">str</span>], lang=<span class="st">"english"</span>) -> <span class="cl">list</span>[<span class="cl">str</span>]:
+stop = STOP_EN <span class="kw">if</span> lang == <span class="st">"english"</span> <span class="kw">else</span> STOP_DE
+<span class="kw">return</span> [t <span class="kw">for</span> t <span class="kw">in</span> tokens <span class="kw">if</span> t <span class="kw">not</span> <span class="kw">in</span> stop <span class="kw">and</span> <span class="fn">len</span>(t) > <span class="nu">1</span>]
+
+<span class="cm"># ── Lemmatization (spaCy — better than NLTK for production) ──</span>
+nlp = spacy.load(<span class="st">"de_core_news_sm"</span>) <span class="cm"># German model</span>
+
+<span class="kw">def</span> <span class="fn">lemmatize_de</span>(text: <span class="cl">str</span>) -> <span class="cl">str</span>:
+doc = nlp(text)
+<span class="kw">return</span> <span class="st">" "</span>.join([t.lemma_ <span class="kw">for</span> t <span class="kw">in</span> doc <span class="kw">if</span> <span class="kw">not</span> t.is_stop <span class="kw">and</span> <span class="kw">not</span> t.is_punct])</pre>
+</div>
+
+<h2>Regex for Cleaning</h2>
+<div class="code-block">
+<div class="code-header"><span class="code-label">regex_patterns.py</span><span class="code-tag basic">Patterns</span></div>
+<pre><span class="cm"># ── Common regex patterns for claims/insurance emails ──</span>
+patterns = {
+<span class="st">"claim_id"</span>: <span class="st">r"CL-\d{6,10}"</span>,
+<span class="st">"iban"</span>: <span class="st">r"\b[A-Z]{2}\d{2}[A-Z0-9]{1,30}\b"</span>,
+<span class="st">"date_de"</span>: <span class="st">r"\b\d{1,2}\.\d{1,2}\.\d{2,4}\b"</span>, <span class="cm"># 15.03.2024</span>
+<span class="st">"amount_eur"</span>: <span class="st">r"\d{1,6}(?:\.\d{3})*(?:,\d{2})?\s*€"</span>, <span class="cm"># 1.234,56 €</span>
+<span class="st">"email"</span>: <span class="st">r"[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"</span>,
+<span class="st">"pii_phone"</span>: <span class="st">r"(?:\+49|0)\s*\d[\d\s\-/]{7,14}\d"</span>, <span class="cm"># German phone</span>
+}
+
+<span class="kw">def</span> <span class="fn">extract_entities</span>(text: <span class="cl">str</span>) -> <span class="cl">dict</span>:
+<span class="kw">return</span> {k: re.findall(v, text) <span class="kw">for</span> k, v <span class="kw">in</span> patterns.items()}
+
+<span class="kw">def</span> <span class="fn">redact_pii</span>(text: <span class="cl">str</span>) -> <span class="cl">str</span>:
+<span class="cm"># GDPR: redact before storing in vector DB or sending to LLM API</span>
+text = re.sub(patterns[<span class="st">"email"</span>], <span class="st">"[EMAIL]"</span>, text)
+text = re.sub(patterns[<span class="st">"pii_phone"</span>], <span class="st">"[PHONE]"</span>, text)
+text = re.sub(patterns[<span class="st">"iban"</span>], <span class="st">"[IBAN]"</span>, text)
+<span class="kw">return</span> text</pre>
+</div>
+
+<div class="callout warning">
+<div class="callout-icon">⚠️</div>
+<div class="callout-body">
+<div class="callout-title">GDPR Alert — PII Before Embedding</div>
+<div class="callout-text">If you embed documents containing PII and store them in a vector database, you have created a searchable PII store. Always run PII redaction <em>before</em> embedding. Use the <code>redact_pii()</code> pattern above or Microsoft Presidio for production-grade redaction. This is a compliance requirement under GDPR Article 25 (data protection by design).</div>
+</div>
+</div>
+
+<div class="build-box">
+<div class="build-label">⚡ Build Project</div>
+<h3>Text Cleaner & Basic Tokenizer</h3>
+<p>Apply to 500 emails from the Enron dataset (public) or any public forum corpus.</p>
+<div class="build-steps">
+<div class="build-step"><div class="step-num">1</div><span>Build <code>normalize_text()</code> pipeline: HTML → unicode → lowercase → special chars</span></div>
+<div class="build-step"><div class="step-num">2</div><span>Tokenize → remove stopwords → lemmatize</span></div>
+<div class="build-step"><div class="step-num">3</div><span>Compute word frequency distribution (verify stopwords removed)</span></div>
+<div class="build-step"><div class="step-num">4</div><span>Add regex extractor for emails, dates, amounts</span></div>
+<div class="build-step"><div class="step-num">5</div><span>PII redaction pass with unit tests</span></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+MODULE 04 — Embeddings
+═══════════════════════════════════════════════ -->
+<div class="module" id="m3">
+<div class="module-header">
+<div class="module-meta">
+<span class="module-num">MODULE 04</span>
+<span class="tag tag-purple">Core Concept</span>
+<span class="tag tag-blue">Vectors</span>
+</div>
+<h1>Embeddings Intuition</h1>
+<p class="module-subtitle">Embeddings are the universal language between raw text and math. Once you understand them, RAG, semantic search, and reranking all click into place.</p>
+</div>
+
+<h2>What Are Embeddings?</h2>
+<p>An embedding is a dense vector (list of floats) that encodes the <em>meaning</em> of text into a geometric space. Similar meanings cluster together. "Schadensmeldung" and "Schadensanzeige" (both German for "damage report") should have a cosine similarity of ~0.95 in a good embedding space — even though they share no characters.</p>
+
+<div class="metrics-grid">
+<div class="metric-card"><div class="val">768</div><div class="desc">BGE-M3 dimensions</div></div>
+<div class="metric-card"><div class="val">1536</div><div class="desc">OpenAI ada-002 dimensions</div></div>
+<div class="metric-card"><div class="val">&gt;0.85</div><div class="desc">typical high-similarity threshold</div></div>
+<div class="metric-card"><div class="val">100M+</div><div class="desc">HNSW search in &lt;10ms</div></div>
+</div>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">embeddings.py</span><span class="code-tag basic">Core</span></div>
+<pre><span class="kw">from</span> sentence_transformers <span class="kw">import</span> SentenceTransformer
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="cm"># BGE-M3: multilingual, 100+ languages, best for German + English</span>
+model = SentenceTransformer(<span class="st">"BAAI/bge-m3"</span>)
+
+<span class="cm"># ── Embed single text ──</span>
+text = <span class="st">"Ich möchte meinen Schaden melden."</span>
+vec = model.encode(text, normalize_embeddings=<span class="kw">True</span>) <span class="cm"># L2-normalized!</span>
+<span class="fn">print</span>(vec.shape) <span class="cm"># (1024,) for BGE-M3</span>
+
+<span class="cm"># ── Embed batch (always batch for throughput) ──</span>
+documents = [<span class="st">"Schadensfall offen"</span>, <span class="st">"Claim is pending"</span>, <span class="st">"Zahlung eingegangen"</span>]
+vecs = model.encode(
+documents,
+batch_size=<span class="nu">64</span>,
+normalize_embeddings=<span class="kw">True</span>,
+show_progress_bar=<span class="kw">True</span>,
+)
+
+<span class="cm"># ── Cosine similarity (dot product on L2-normalized = cosine) ──</span>
+<span class="kw">def</span> <span class="fn">cosine_sim</span>(a: np.ndarray, b: np.ndarray) -> <span class="cl">float</span>:
+<span class="kw">return</span> float(np.dot(a, b)) <span class="cm"># only valid if both are L2-normalized</span>
+
+query_vec = model.encode(<span class="st">"damage claim"</span>, normalize_embeddings=<span class="kw">True</span>)
+scores = [(doc, <span class="fn">cosine_sim</span>(query_vec, v)) <span class="kw">for</span> doc, v <span class="kw">in</span> <span class="fn">zip</span>(documents, vecs)]
+<span class="fn">print</span>(<span class="fn">sorted</span>(scores, key=<span class="kw">lambda</span> x: x[<span class="nu">1</span>], reverse=<span class="kw">True</span>))</pre>
+</div>
+
+<h2>Embedding Models Comparison</h2>
+<table class="compare-table">
+<tr><th>Model</th><th>Dims</th><th>Multilingual</th><th>Speed</th><th>Best For</th></tr>
+<tr><td><strong>BGE-M3</strong></td><td>1024</td><td>✅ 100+</td><td>Medium</td><td>Production multilingual RAG</td></tr>
+<tr><td><strong>text-embedding-3-small</strong></td><td>1536</td><td>✅</td><td>Fast (API)</td><td>OpenAI ecosystem</td></tr>
+<tr><td><strong>all-MiniLM-L6-v2</strong></td><td>384</td><td>❌ EN only</td><td>Very fast</td><td>Prototyping, low-resource</td></tr>
+<tr><td><strong>E5-large-v2</strong></td><td>1024</td><td>Limited</td><td>Medium</td><td>English retrieval benchmarks</td></tr>
+<tr><td><strong>Cohere embed-v3</strong></td><td>1024</td><td>✅</td><td>API</td><td>Paired with Cohere Rerank</td></tr>
+</table>
+
+<div class="icpa-box">
+<div class="icpa-label">🏭 ICPA Production Connection</div>
+<p>ICPA uses <strong>BGE-M3</strong> because it handles German insurance email vocabulary, legal terms, and code-switching (emails mixing German and English). Initial testing with all-MiniLM-L6-v2 showed 18% lower retrieval accuracy on German-specific case types (DST, MDR). BGE-M3 brought faithfulness from 72% → 91% when combined with Cohere Rerank.</p>
+</div>
+
+<div class="build-box">
+<div class="build-label">⚡ Build Project</div>
+<h3>Semantic Search Over Your Own Notes</h3>
+<div class="build-steps">
+<div class="build-step"><div class="step-num">1</div><span>Collect 50–100 text snippets (notes, docs, emails)</span></div>
+<div class="build-step"><div class="step-num">2</div><span>Embed all with BGE-M3, store vectors in-memory as numpy array</span></div>
+<div class="build-step"><div class="step-num">3</div><span>Build query loop: embed query → cosine sim → top-5 results</span></div>
+<div class="build-step"><div class="step-num">4</div><span>Compare BGE-M3 vs all-MiniLM quality on your content</span></div>
+<div class="build-step"><div class="step-num">5</div><span>Visualize embedding space with UMAP + matplotlib</span></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+MODULE 05 — LLM Fundamentals
+═══════════════════════════════════════════════ -->
+<div class="module" id="m4">
+<div class="module-header">
+<div class="module-meta">
+<span class="module-num">MODULE 05</span>
+<span class="tag tag-purple">Core Concept</span>
+<span class="tag tag-blue">LLM</span>
+</div>
+<h1>LLM Fundamentals</h1>
+<p class="module-subtitle">Know how the black box works — tokens, attention, context windows, and the limits that govern every decision you make as an AI engineer.</p>
+</div>
+
+<h2>How LLMs Work</h2>
+<p>LLMs are autoregressive transformers trained to predict the next token given all preceding tokens. Key concepts:</p>
+<ul>
+<li><strong>Tokenization:</strong> Text is split into sub-word units (BPE/SentencePiece). "Schadensmeldung" → ["Sch","aden","sm","eld","ung"] ≈ 5 tokens.</li>
+<li><strong>Attention:</strong> Each token attends to every other token in the context window. Compute scales O(n²) with context length.</li>
+<li><strong>Context window:</strong> Max tokens the model sees at once. GPT-4o: 128K. Claude 3.5 Sonnet: 200K. Gemini 1.5: 1M.</li>
+<li><strong>Temperature:</strong> 0 = greedy (deterministic), 1 = default stochastic, &gt;1 = more random.</li>
+</ul>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">llm_basics.py</span><span class="code-tag basic">Simple Chatbot</span></div>
+<pre><span class="kw">import</span> anthropic
+
+client = anthropic.Anthropic() <span class="cm"># uses ANTHROPIC_API_KEY env var</span>
+
+<span class="cm"># ── Stateless single turn ──</span>
+response = client.messages.create(
+model=<span class="st">"claude-sonnet-4-6"</span>,
+max_tokens=<span class="nu">1024</span>,
+system=<span class="st">"You are an insurance claims assistant. Answer only about claims."</span>,
+messages=[{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="st">"What documents do I need for a DST claim?"</span>}]
+)
+<span class="fn">print</span>(response.content[<span class="nu">0</span>].text)
+<span class="fn">print</span>(<span class="st">f"Tokens: {response.usage.input_tokens} in / {response.usage.output_tokens} out"</span>)
+
+<span class="cm"># ── Multi-turn with history ──</span>
+history = []
+
+<span class="kw">def</span> <span class="fn">chat</span>(user_msg: <span class="cl">str</span>) -> <span class="cl">str</span>:
+history.append({<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: user_msg})
+resp = client.messages.create(
+model=<span class="st">"claude-sonnet-4-6"</span>,
+max_tokens=<span class="nu">1024</span>,
+system=<span class="st">"You are a helpful claims assistant."</span>,
+messages=history,
+)
+reply = resp.content[<span class="nu">0</span>].text
+history.append({<span class="st">"role"</span>: <span class="st">"assistant"</span>, <span class="st">"content"</span>: reply})
+<span class="kw">return</span> reply
+
+<span class="cm"># ── Token counting (critical for cost control) ──</span>
+<span class="kw">def</span> <span class="fn">count_tokens</span>(text: <span class="cl">str</span>) -> <span class="cl">int</span>:
+<span class="cm"># Rule of thumb: 1 token ≈ 4 chars (English); 3 chars (German)</span>
+<span class="kw">return</span> client.messages.count_tokens(
+model=<span class="st">"claude-sonnet-4-6"</span>,
+messages=[{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: text}]
+).input_tokens</pre>
+</div>
+
+<h2>LLM Limitations — Know These Cold</h2>
+<table class="compare-table">
+<tr><th>Limitation</th><th>Engineering Response</th></tr>
+<tr><td>Hallucination — confident wrong answers</td><td>RAG + faithfulness eval (RAGAS), citations</td></tr>
+<tr><td>Knowledge cutoff</td><td>RAG for current facts; grounding documents</td></tr>
+<tr><td>Context window limits</td><td>Chunking, summarization, sliding window</td></tr>
+<tr><td>Prompt injection</td><td>Input sanitization, structured prompts, guardrails</td></tr>
+<tr><td>Non-determinism</td><td>Temperature=0 for critical paths; golden evals</td></tr>
+<tr><td>Latency (~500ms–5s)</td><td>Caching, smaller models for routing, streaming</td></tr>
+<tr><td>Cost at scale</td><td>Tiered routing: fast model first, LLM fallback</td></tr>
+</table>
+
+<div class="build-box">
+<div class="build-label">⚡ Build Project</div>
+<h3>Multi-turn Chatbot with Token Tracking</h3>
+<div class="build-steps">
+<div class="build-step"><div class="step-num">1</div><span>Build chat() with conversation history management</span></div>
+<div class="build-step"><div class="step-num">2</div><span>Add token counter and running cost estimator</span></div>
+<div class="build-step"><div class="step-num">3</div><span>Implement context window guard (truncate oldest turns when &gt;80% full)</span></div>
+<div class="build-step"><div class="step-num">4</div><span>Add temperature experiment: compare 0 vs 0.7 on same question</span></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+MODULE 06 — Prompt Engineering
+═══════════════════════════════════════════════ -->
+<div class="module" id="m5">
+<div class="module-header">
+<div class="module-meta">
+<span class="module-num">MODULE 06</span>
+<span class="tag tag-amber">High Leverage</span>
+<span class="tag tag-blue">LLM</span>
+</div>
+<h1>Prompt Engineering</h1>
+<p class="module-subtitle">Prompts are code. They have versions, tests, and regressions. Master structured outputs and few-shot design before reaching for fine-tuning.</p>
+</div>
+
+<h2>Core Techniques</h2>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">prompt_engineering.py</span><span class="code-tag production">Production Patterns</span></div>
+<pre><span class="cm"># ── 1. ROLE + CONTEXT + TASK + FORMAT ──</span>
+SYSTEM_CLASSIFY = <span class="st">"""You are an expert insurance claims classifier for German-language emails.
+
+Context: You work at a German insurer. Incoming emails must be classified into exactly one of:
+- DST (damage report — Schadensanzeige)
+- MDR (medical report — ärztlicher Bericht) 
+- MIN (minor claim — Kleinschaden)
+- AER (amendment request — Änderungsantrag)
+- MER (merge request — Zusammenführungsantrag)
+
+Rules:
+- Return ONLY a JSON object, no preamble
+- If uncertain, use "confidence" field (0–1)
+- Never classify as multiple types"""</span>
+
+<span class="cm"># ── 2. FEW-SHOT EXAMPLES ──</span>
+FEW_SHOT = <span class="st">"""
+Examples:
+
+User: "Sehr geehrte Damen und Herren, hiermit möchte ich einen Schaden melden..."
+Assistant: {"case_type": "DST", "confidence": 0.97, "key_signal": "Schaden melden"}
+
+User: "Ich bitte um Änderung meiner Bankverbindung..."
+Assistant: {"case_type": "AER", "confidence": 0.94, "key_signal": "Änderung Bankverbindung"}
+"""</span>
+
+<span class="cm"># ── 3. STRUCTURED JSON OUTPUT ──</span>
+<span class="kw">import</span> json
+<span class="kw">from</span> pydantic <span class="kw">import</span> BaseModel, Field
+
+<span class="kw">class</span> <span class="cl">ClaimClassification</span>(BaseModel):
+case_type: <span class="cl">str</span> = Field(description=<span class="st">"One of: DST, MDR, MIN, AER, MER"</span>)
+confidence: <span class="cl">float</span> = Field(ge=<span class="nu">0</span>, le=<span class="nu">1</span>)
+key_signal: <span class="cl">str</span> = Field(description=<span class="st">"The phrase that drove this classification"</span>)
+reasoning: <span class="cl">str</span>
+
+<span class="kw">def</span> <span class="fn">classify_email</span>(email_body: <span class="cl">str</span>) -> <span class="cl">ClaimClassification</span>:
+response = client.messages.create(
+model=<span class="st">"claude-sonnet-4-6"</span>,
+max_tokens=<span class="nu">256</span>,
+system=SYSTEM_CLASSIFY + FEW_SHOT,
+messages=[{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: email_body}],
+)
+raw = response.content[<span class="nu">0</span>].text.strip()
+<span class="kw">try</span>:
+data = json.loads(raw)
+<span class="kw">return</span> ClaimClassification(**data)
+<span class="kw">except</span> (json.JSONDecodeError, ValueError) <span class="kw">as</span> e:
+<span class="cm"># Fallback: ask for retry with explicit JSON wrapper</span>
+<span class="kw">raise</span> <span class="cl">ValueError</span>(<span class="st">f"LLM returned invalid JSON: {raw}"</span>) <span class="kw">from</span> e
+
+<span class="cm"># ── 4. CHAIN-OF-THOUGHT for complex decisions ──</span>
+COT_PROMPT = <span class="st">"""Think step by step:
+1. Read the email subject and first paragraph
+2. Identify the primary action the sender is requesting 
+3. Match to the case type definitions
+4. Output your classification as JSON
+
+&lt;email&gt;
+{email}
+&lt;/email&gt;"""</span></pre>
+</div>
+
+<div class="callout enterprise">
+<div class="callout-icon">🏢</div>
+<div class="callout-body">
+<div class="callout-title">Enterprise: Prompt Registry + Versioning</div>
+<div class="callout-text">Treat prompts as versioned artifacts. Store them in a prompt registry (LangSmith, Langfuse, or a simple DB table with <code>prompt_id, version, content, created_at, eval_score</code>). A/B test prompt versions against a golden eval set before deploying. A 2% drop in classification accuracy on 10,000 emails/day = 200 misrouted claims/day = real business cost.</div>
+</div>
+</div>
+
+<h2>Prompt Iteration Framework</h2>
+<table class="compare-table">
+<tr><th>Problem</th><th>Technique</th><th>Example Fix</th></tr>
+<tr><td>Wrong format</td><td>Show exact desired output</td><td>Add JSON example in system prompt</td></tr>
+<tr><td>Too verbose</td><td>Explicit length constraint</td><td>"Respond in ≤3 sentences"</td></tr>
+<tr><td>Wrong tone</td><td>Persona + audience</td><td>"You are writing for a non-technical insurance adjuster"</td></tr>
+<tr><td>Hallucinating facts</td><td>Ground + cite constraint</td><td>"Only use information from &lt;context&gt; tags. If not found, say 'I don't know.'"</td></tr>
+<tr><td>Inconsistent classification</td><td>Few-shot with edge cases</td><td>Add borderline DST/MIN examples</td></tr>
+</table>
+
+<div class="build-box">
+<div class="build-label">⚡ Build Project</div>
+<h3>Prompt-Based Document Summarizer</h3>
+<div class="build-steps">
+<div class="build-step"><div class="step-num">1</div><span>Build 3 prompt variants: zero-shot, role-based, few-shot</span></div>
+<div class="build-step"><div class="step-num">2</div><span>Eval all 3 on 10 documents → ROUGE score or human rating</span></div>
+<div class="build-step"><div class="step-num">3</div><span>Add Pydantic output validation with retry on parse failure</span></div>
+<div class="build-step"><div class="step-num">4</div><span>Store best prompt in a versioned registry (even a YAML file)</span></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+MODULE 07 — Using GenAI APIs
+═══════════════════════════════════════════════ -->
+<div class="module" id="m6">
+<div class="module-header">
+<div class="module-meta">
+<span class="module-num">MODULE 07</span>
+<span class="tag tag-amber">API</span>
+<span class="tag tag-green">Production</span>
+</div>
+<h1>Using GenAI APIs</h1>
+<p class="module-subtitle">Building production wrappers around LLM APIs — error handling, streaming, rate limits, cost tracking, and multi-model routing.</p>
+</div>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">api_wrapper.py</span><span class="code-tag enterprise">Enterprise</span></div>
+<pre><span class="kw">import</span> time
+<span class="kw">import</span> logging
+<span class="kw">from</span> dataclasses <span class="kw">import</span> dataclass, field
+<span class="kw">from</span> typing <span class="kw">import</span> Iterator
+<span class="kw">import</span> anthropic
+<span class="kw">import</span> openai
+<span class="kw">from</span> tenacity <span class="kw">import</span> retry, stop_after_attempt, wait_exponential, retry_if_exception_type
+
+<span class="cm"># ── Cost model (update when pricing changes) ──</span>
+PRICING = {
+<span class="st">"claude-sonnet-4-6"</span>: {<span class="st">"input"</span>: <span class="nu">3.00</span>, <span class="st">"output"</span>: <span class="nu">15.00</span>}, <span class="cm"># per 1M tokens</span>
+<span class="st">"claude-haiku-4-5"</span>: {<span class="st">"input"</span>: <span class="nu">0.25</span>, <span class="st">"output"</span>: <span class="nu">1.25</span>},
+<span class="st">"gpt-4o"</span>: {<span class="st">"input"</span>: <span class="nu">5.00</span>, <span class="st">"output"</span>: <span class="nu">15.00</span>},
+<span class="st">"gpt-4o-mini"</span>: {<span class="st">"input"</span>: <span class="nu">0.15</span>, <span class="st">"output"</span>: <span class="nu">0.60</span>},
+}
+
+@dataclass
+<span class="kw">class</span> <span class="cl">LLMUsage</span>:
+model: <span class="cl">str</span>
+input_tokens: <span class="cl">int</span>
+output_tokens: <span class="cl">int</span>
+latency_ms: <span class="cl">float</span>
+cost_usd: <span class="cl">float</span> = field(init=<span class="kw">False</span>)
+
+<span class="kw">def</span> __post_init__(self):
+p = PRICING.get(self.model, {<span class="st">"input"</span>: <span class="nu">0</span>, <span class="st">"output"</span>: <span class="nu">0</span>})
+self.cost_usd = (self.input_tokens * p[<span class="st">"input"</span>] / <span class="nu">1_000_000</span>
++ self.output_tokens * p[<span class="st">"output"</span>] / <span class="nu">1_000_000</span>)
+
+<span class="kw">class</span> <span class="cl">MultiModelClient</span>:
+<span class="kw">def</span> __init__(self):
+self._anthropic = anthropic.Anthropic()
+self._openai = openai.OpenAI()
+self._total_cost = <span class="nu">0.0</span>
+
+@retry(
+stop=stop_after_attempt(<span class="nu">3</span>),
+wait=wait_exponential(multiplier=<span class="nu">1</span>, min=<span class="nu">2</span>, max=<span class="nu">30</span>),
+retry=retry_if_exception_type(anthropic.RateLimitError),
+)
+<span class="kw">def</span> <span class="fn">complete</span>(self, prompt: <span class="cl">str</span>, model: <span class="cl">str</span> = <span class="st">"claude-haiku-4-5"</span>,
+max_tokens: <span class="cl">int</span> = <span class="nu">512</span>) -> tuple[<span class="cl">str</span>, LLMUsage]:
+t0 = time.perf_counter()
+
+<span class="kw">if</span> model.startswith(<span class="st">"claude"</span>):
+resp = self._anthropic.messages.create(
+model=model,
+max_tokens=max_tokens,
+messages=[{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: prompt}],
+)
+text = resp.content[<span class="nu">0</span>].text
+usage = LLMUsage(model, resp.usage.input_tokens, resp.usage.output_tokens,
+(time.perf_counter() - t0) * <span class="nu">1000</span>)
+<span class="kw">else</span>:
+resp = self._openai.chat.completions.create(
+model=model,
+max_tokens=max_tokens,
+messages=[{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: prompt}],
+)
+text = resp.choices[<span class="nu">0</span>].message.content
+usage = LLMUsage(model, resp.usage.prompt_tokens, resp.usage.completion_tokens,
+(time.perf_counter() - t0) * <span class="nu">1000</span>)
+
+self._total_cost += usage.cost_usd
+logging.info(<span class="st">f"[LLM] {model} | {usage.input_tokens}→{usage.output_tokens} tok | ${usage.cost_usd:.6f}"</span>)
+<span class="kw">return</span> text, usage
+
+<span class="kw">def</span> <span class="fn">stream</span>(self, prompt: <span class="cl">str</span>, model: <span class="cl">str</span>) -> Iterator[<span class="cl">str</span>]:
+<span class="kw">with</span> self._anthropic.messages.stream(
+model=model, max_tokens=<span class="nu">1024</span>,
+messages=[{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: prompt}],
+) <span class="kw">as</span> stream:
+<span class="kw">yield from</span> stream.text_stream</pre>
+</div>
+
+<div class="build-box">
+<div class="build-label">⚡ Build Project</div>
+<h3>Multi-Model API Wrapper with Cost Tracking</h3>
+<div class="build-steps">
+<div class="build-step"><div class="step-num">1</div><span>Implement MultiModelClient supporting Claude + OpenAI</span></div>
+<div class="build-step"><div class="step-num">2</div><span>Add exponential backoff with tenacity for rate limits</span></div>
+<div class="build-step"><div class="step-num">3</div><span>Implement streaming output display</span></div>
+<div class="build-step"><div class="step-num">4</div><span>Build cost dashboard: daily spend, cost per request type</span></div>
+<div class="build-step"><div class="step-num">5</div><span>Add model routing: cheap model first, expensive fallback</span></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+MODULE 08 — Function Calling & Tool Use
+═══════════════════════════════════════════════ -->
+<div class="module" id="m7">
+<div class="module-header">
+<div class="module-meta">
+<span class="module-num">MODULE 08</span>
+<span class="tag tag-purple">Tools</span>
+<span class="tag tag-amber">High Leverage</span>
+</div>
+<h1>Function Calling & Tool Use</h1>
+<p class="module-subtitle">Give LLMs hands. Function calling is the bridge between language and action — the foundation of every agent system.</p>
+</div>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">function_calling.py</span><span class="code-tag production">Production</span></div>
+<pre><span class="kw">import</span> anthropic
+<span class="kw">import</span> json
+<span class="kw">from</span> typing <span class="kw">import</span> Any
+
+client = anthropic.Anthropic()
+
+<span class="cm"># ── 1. DEFINE TOOLS ──</span>
+tools = [
+{
+<span class="st">"name"</span>: <span class="st">"get_claim_status"</span>,
+<span class="st">"description"</span>: <span class="st">"Retrieve the current status of an insurance claim by its ID."</span>,
+<span class="st">"input_schema"</span>: {
+<span class="st">"type"</span>: <span class="st">"object"</span>,
+<span class="st">"properties"</span>: {
+<span class="st">"claim_id"</span>: {<span class="st">"type"</span>: <span class="st">"string"</span>, <span class="st">"description"</span>: <span class="st">"Claim ID in format CL-XXXXXX"</span>},
+},
+<span class="st">"required"</span>: [<span class="st">"claim_id"</span>],
+},
+},
+{
+<span class="st">"name"</span>: <span class="st">"extract_pdf_fields"</span>,
+<span class="st">"description"</span>: <span class="st">"Extract structured fields from a PDF claim form."</span>,
+<span class="st">"input_schema"</span>: {
+<span class="st">"type"</span>: <span class="st">"object"</span>,
+<span class="st">"properties"</span>: {
+<span class="st">"pdf_path"</span>: {<span class="st">"type"</span>: <span class="st">"string"</span>},
+<span class="st">"fields"</span>: {<span class="st">"type"</span>: <span class="st">"array"</span>, <span class="st">"items"</span>: {<span class="st">"type"</span>: <span class="st">"string"</span>},
+<span class="st">"description"</span>: <span class="st">"List of field names to extract"</span>},
+},
+<span class="st">"required"</span>: [<span class="st">"pdf_path"</span>],
+},
+},
+]
+
+<span class="cm"># ── 2. ACTUAL PYTHON FUNCTIONS ──</span>
+<span class="kw">def</span> <span class="fn">get_claim_status</span>(claim_id: <span class="cl">str</span>) -> <span class="cl">dict</span>:
+<span class="cm"># In production: query your claims database</span>
+db = {<span class="st">"CL-123456"</span>: {<span class="st">"status"</span>: <span class="st">"open"</span>, <span class="st">"type"</span>: <span class="st">"DST"</span>, <span class="st">"amount"</span>: <span class="nu">1250.00</span>}}
+<span class="kw">return</span> db.get(claim_id, {<span class="st">"error"</span>: <span class="st">"Claim not found"</span>})
+
+TOOL_REGISTRY = {
+<span class="st">"get_claim_status"</span>: get_claim_status,
+<span class="st">"extract_pdf_fields"</span>: <span class="kw">lambda</span> **kw: {<span class="st">"fields"</span>: {}}, <span class="cm"># stub</span>
+}
+
+<span class="cm"># ── 3. AGENTIC LOOP ──</span>
+<span class="kw">def</span> <span class="fn">run_with_tools</span>(user_query: <span class="cl">str</span>) -> <span class="cl">str</span>:
+messages = [{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: user_query}]
+
+<span class="kw">while</span> <span class="kw">True</span>:
+resp = client.messages.create(
+model=<span class="st">"claude-sonnet-4-6"</span>,
+max_tokens=<span class="nu">1024</span>,
+tools=tools,
+messages=messages,
+)
+
+<span class="kw">if</span> resp.stop_reason == <span class="st">"end_turn"</span>:
+<span class="kw">return</span> resp.content[<span class="nu">0</span>].text
+
+<span class="kw">if</span> resp.stop_reason == <span class="st">"tool_use"</span>:
+messages.append({<span class="st">"role"</span>: <span class="st">"assistant"</span>, <span class="st">"content"</span>: resp.content})
+tool_results = []
+
+<span class="kw">for</span> block <span class="kw">in</span> resp.content:
+<span class="kw">if</span> block.type == <span class="st">"tool_use"</span>:
+fn = TOOL_REGISTRY.get(block.name)
+result = fn(**block.input) <span class="kw">if</span> fn <span class="kw">else</span> {<span class="st">"error"</span>: <span class="st">"Unknown tool"</span>}
+tool_results.append({
+<span class="st">"type"</span>: <span class="st">"tool_result"</span>,
+<span class="st">"tool_use_id"</span>: block.id,
+<span class="st">"content"</span>: json.dumps(result),
+})
+
+messages.append({<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: tool_results})</pre>
+</div>
+
+<div class="callout warning">
+<div class="callout-icon">⚠️</div>
+<div class="callout-body">
+<div class="callout-title">Tool Safety — Never Blind Trust</div>
+<div class="callout-text">Always validate tool inputs before execution. An LLM could hallucinate <code>claim_id: "'; DROP TABLE claims; --"</code>. Add input validation in every tool function, use parameterized queries for DB calls, and implement a tool execution audit log. Dangerous tools (delete, write, send) should require human-in-the-loop confirmation.</div>
+</div>
+</div>
+
+<div class="build-box">
+<div class="build-label">⚡ Build Project</div>
+<h3>LLM-Powered PDF Data Extractor</h3>
+<div class="build-steps">
+<div class="build-step"><div class="step-num">1</div><span>Define tools: read_pdf, extract_table, save_to_db</span></div>
+<div class="build-step"><div class="step-num">2</div><span>Implement the agentic loop (while stop_reason == tool_use)</span></div>
+<div class="build-step"><div class="step-num">3</div><span>Test with a real PDF (invoice, insurance form)</span></div>
+<div class="build-step"><div class="step-num">4</div><span>Add validation layer on all tool inputs</span></div>
+<div class="build-step"><div class="step-num">5</div><span>Output structured JSON matching your Pydantic schema</span></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+MODULE 09 — RAG Fundamentals
+═══════════════════════════════════════════════ -->
+<div class="module" id="m8">
+<div class="module-header">
+<div class="module-meta">
+<span class="module-num">MODULE 09</span>
+<span class="tag tag-green">RAG</span>
+<span class="tag tag-blue">Architecture</span>
+</div>
+<h1>RAG Fundamentals</h1>
+<p class="module-subtitle">Retrieval-Augmented Generation is the most impactful pattern in enterprise AI — grounding LLMs in your actual documents instead of their (possibly wrong) training data.</p>
+</div>
+
+<h2>Why RAG Exists</h2>
+<ul>
+<li>LLMs hallucinate facts not in their training data</li>
+<li>Knowledge cutoff means outdated information</li>
+<li>You can't fit 10,000 documents in a context window</li>
+<li>Fine-tuning is expensive and slow; RAG is immediate</li>
+</ul>
+
+<h2>Chunking Strategies</h2>
+<div class="code-block">
+<div class="code-header"><span class="code-label">chunking.py</span><span class="code-tag production">Document Pipeline</span></div>
+<pre><span class="kw">from</span> langchain_text_splitters <span class="kw">import</span> (
+RecursiveCharacterTextSplitter,
+TokenTextSplitter,
+MarkdownHeaderTextSplitter,
+)
+
+<span class="cm"># ── Strategy 1: Fixed-size with overlap ──</span>
+<span class="cm"># Good for: homogeneous documents (emails, forms)</span>
+splitter_fixed = RecursiveCharacterTextSplitter(
+chunk_size=<span class="nu">512</span>,
+chunk_overlap=<span class="nu">64</span>, <span class="cm"># 12.5% overlap preserves context</span>
+length_function=<span class="fn">len</span>,
+separators=[<span class="st">"\n\n"</span>, <span class="st">"\n"</span>, <span class="st">". "</span>, <span class="st">" "</span>, <span class="st">""</span>], <span class="cm"># hierarchy: try paragraph first</span>
+)
+
+<span class="cm"># ── Strategy 2: Token-based ──</span>
+<span class="cm"># Good for: respect actual LLM context limits</span>
+splitter_tokens = TokenTextSplitter(
+chunk_size=<span class="nu">256</span>, <span class="cm"># tokens, not chars</span>
+chunk_overlap=<span class="nu">32</span>,
+encoding_name=<span class="st">"cl100k_base"</span>, <span class="cm"># GPT-4 / Claude tokenizer</span>
+)
+
+<span class="cm"># ── Strategy 3: Semantic chunking ──</span>
+<span class="cm"># Good for: long docs with varied content density</span>
+<span class="kw">from</span> langchain_experimental.text_splitter <span class="kw">import</span> SemanticChunker
+<span class="kw">from</span> langchain_community.embeddings <span class="kw">import</span> HuggingFaceEmbeddings
+
+embeddings = HuggingFaceEmbeddings(model_name=<span class="st">"BAAI/bge-m3"</span>)
+splitter_semantic = SemanticChunker(
+embeddings,
+breakpoint_threshold_type=<span class="st">"percentile"</span>, <span class="cm"># split where similarity drops</span>
+breakpoint_threshold_amount=<span class="nu">95</span>,
+)
+
+<span class="cm"># ── Strategy 4: Parent-child (best for Q&A) ──</span>
+<span class="cm"># Store large parent chunks for context; index small child chunks for precision</span>
+parent_splitter = RecursiveCharacterTextSplitter(chunk_size=<span class="nu">2000</span>, chunk_overlap=<span class="nu">200</span>)
+child_splitter = RecursiveCharacterTextSplitter(chunk_size=<span class="nu">400</span>, chunk_overlap=<span class="nu">50</span>)
+
+<span class="kw">def</span> <span class="fn">create_parent_child_chunks</span>(doc: <span class="cl">str</span>) -> <span class="cl">list</span>[<span class="cl">dict</span>]:
+parents = parent_splitter.split_text(doc)
+result = []
+<span class="kw">for</span> i, parent <span class="kw">in</span> <span class="fn">enumerate</span>(parents):
+children = child_splitter.split_text(parent)
+<span class="kw">for</span> child <span class="kw">in</span> children:
+result.append({
+<span class="st">"child_text"</span>: child, <span class="cm"># what we embed + search</span>
+<span class="st">"parent_text"</span>: parent, <span class="cm"># what we send to LLM</span>
+<span class="st">"parent_id"</span>: i,
+})
+<span class="kw">return</span> result</pre>
+</div>
+
+<table class="compare-table">
+<tr><th>Chunking Strategy</th><th>Chunk Size</th><th>Best For</th><th>Downside</th></tr>
+<tr><td>Fixed character</td><td>256–1024</td><td>Uniform docs, fast setup</td><td>Mid-sentence splits</td></tr>
+<tr><td>Token-based</td><td>128–512 tok</td><td>Precise context window control</td><td>Slightly slower</td></tr>
+<tr><td>Semantic</td><td>Variable</td><td>Long documents with topic shifts</td><td>Requires embedding pass</td></tr>
+<tr><td>Parent-child</td><td>Child 200–400</td><td>Q&A with context richness</td><td>More complex retrieval</td></tr>
+<tr><td>Hierarchical (markdown)</td><td>Section-based</td><td>Technical docs, wikis</td><td>Requires structured docs</td></tr>
+</table>
+
+<div class="icpa-box">
+<div class="icpa-label">🏭 ICPA Production Connection</div>
+<p>ICPA uses <strong>fixed-size 512-char chunks with 64-char overlap</strong> for German insurance emails. Email structure is relatively uniform (header → body → signature) so fixed chunking works well. For the accompanying policy PDFs however, a parent-child strategy (2000-char parents, 400-char children) improved answer completeness by 23% — the parent provides regulation context the child chunk lacks.</p>
+</div>
+
+<div class="build-box">
+<div class="build-label">⚡ Build Project</div>
+<h3>Document Chunking Pipeline</h3>
+<div class="build-steps">
+<div class="build-step"><div class="step-num">1</div><span>Load 10 varied documents (short email, long PDF, markdown wiki)</span></div>
+<div class="build-step"><div class="step-num">2</div><span>Apply all 4 chunking strategies to each</span></div>
+<div class="build-step"><div class="step-num">3</div><span>Measure: avg chunk size, split quality (manual review), count</span></div>
+<div class="build-step"><div class="step-num">4</div><span>Add metadata to chunks: doc_id, chunk_index, source_url</span></div>
+<div class="build-step"><div class="step-num">5</div><span>Export chunks as JSONL ready for vector DB ingestion</span></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+MODULE 10 — Vector Databases
+═══════════════════════════════════════════════ -->
+<div class="module" id="m9">
+<div class="module-header">
+<div class="module-meta">
+<span class="module-num">MODULE 10</span>
+<span class="tag tag-green">RAG</span>
+<span class="tag tag-purple">Infrastructure</span>
+</div>
+<h1>Vector Databases</h1>
+<p class="module-subtitle">Vectors need a home. Learn how ANN search works, when to use different databases, and how to scale similarity search to millions of documents.</p>
+</div>
+
+<h2>How Vector Search Works</h2>
+<p>Exact k-NN search is O(n×d) — too slow at scale. Approximate Nearest Neighbor (ANN) algorithms trade tiny accuracy loss for massive speed gains.</p>
+<ul>
+<li><strong>HNSW</strong> (Hierarchical Navigable Small World) — graph-based, fast query, high RAM</li>
+<li><strong>IVF-PQ</strong> — inverted file + product quantization, compact, good for &gt;10M vectors</li>
+<li><strong>FLAT</strong> — exact search, fine for &lt;100K vectors</li>
+</ul>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">vector_db.py</span><span class="code-tag production">ChromaDB + Production Patterns</span></div>
+<pre><span class="kw">import</span> chromadb
+<span class="kw">from</span> chromadb.config <span class="kw">import</span> Settings
+<span class="kw">from</span> sentence_transformers <span class="kw">import</span> SentenceTransformer
+
+<span class="cm"># ── ChromaDB — persistent (production) ──</span>
+client = chromadb.PersistentClient(
+path=<span class="st">"/data/chromadb"</span>,
+settings=Settings(anonymized_telemetry=<span class="kw">False</span>),
+)
+
+model = SentenceTransformer(<span class="st">"BAAI/bge-m3"</span>)
+
+collection = client.get_or_create_collection(
+name=<span class="st">"insurance_claims"</span>,
+metadata={<span class="st">"hnsw:space"</span>: <span class="st">"cosine"</span>, <span class="st">"hnsw:ef_construction"</span>: <span class="nu">200</span>},
+<span class="cm"># ef_construction=200: more accurate index, slower build</span>
+)
+
+<span class="cm"># ── Batch upsert (ALWAYS batch, never one-by-one) ──</span>
+<span class="kw">def</span> <span class="fn">upsert_chunks</span>(chunks: <span class="cl">list</span>[<span class="cl">dict</span>], batch_size: <span class="cl">int</span> = <span class="nu">256</span>):
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nu">0</span>, <span class="fn">len</span>(chunks), batch_size):
+batch = chunks[i:i+batch_size]
+texts = [c[<span class="st">"text"</span>] <span class="kw">for</span> c <span class="kw">in</span> batch]
+collection.upsert(
+ids=[c[<span class="st">"chunk_id"</span>] <span class="kw">for</span> c <span class="kw">in</span> batch],
+embeddings=model.encode(texts, normalize_embeddings=<span class="kw">True</span>).tolist(),
+documents=texts,
+metadatas=[{<span class="st">"doc_id"</span>: c[<span class="st">"doc_id"</span>], <span class="st">"case_type"</span>: c.get(<span class="st">"case_type"</span>, <span class="st">""</span>)} 
+<span class="kw">for</span> c <span class="kw">in</span> batch],
+)
+
+<span class="cm"># ── Query with metadata filter ──</span>
+<span class="kw">def</span> <span class="fn">search</span>(query: <span class="cl">str</span>, case_type: <span class="cl">str</span> = <span class="kw">None</span>, k: <span class="cl">int</span> = <span class="nu">10</span>) -> <span class="cl">list</span>[<span class="cl">dict</span>]:
+q_vec = model.encode(query, normalize_embeddings=<span class="kw">True</span>).tolist()
+where = {<span class="st">"case_type"</span>: {<span class="st">"$eq"</span>: case_type}} <span class="kw">if</span> case_type <span class="kw">else</span> <span class="kw">None</span>
+
+results = collection.query(
+query_embeddings=[q_vec],
+n_results=k,
+where=where, <span class="cm"># metadata pre-filter</span>
+include=[<span class="st">"documents"</span>, <span class="st">"distances"</span>, <span class="st">"metadatas"</span>],
+)
+
+<span class="kw">return</span> [
+{<span class="st">"text"</span>: d, <span class="st">"score"</span>: <span class="nu">1</span> - dist, <span class="st">"meta"</span>: m}
+<span class="kw">for</span> d, dist, m <span class="kw">in</span> <span class="fn">zip</span>(
+results[<span class="st">"documents"</span>][<span class="nu">0</span>],
+results[<span class="st">"distances"</span>][<span class="nu">0</span>],
+results[<span class="st">"metadatas"</span>][<span class="nu">0</span>],
+)
+]</pre>
+</div>
+
+<table class="compare-table">
+<tr><th>Database</th><th>Deployment</th><th>Scale</th><th>Best For</th><th>Weakness</th></tr>
+<tr><td><strong>ChromaDB</strong></td><td>Local / Docker</td><td>&lt;5M</td><td>Dev, small prod</td><td>No native horizontal scale</td></tr>
+<tr><td><strong>pgvector</strong></td><td>PostgreSQL ext.</td><td>&lt;10M (HNSW)</td><td>Existing Postgres infra</td><td>No GPU; slower than dedicated</td></tr>
+<tr><td><strong>Pinecone</strong></td><td>Managed cloud</td><td>1B+</td><td>Serverless, fast scaling</td><td>Cost, vendor lock-in</td></tr>
+<tr><td><strong>Qdrant</strong></td><td>Cloud / self-host</td><td>100M+</td><td>Production, filterable</td><td>Ops complexity (self-host)</td></tr>
+<tr><td><strong>Weaviate</strong></td><td>Cloud / self-host</td><td>100M+</td><td>GraphQL API, multimodal</td><td>Complex configuration</td></tr>
+<tr><td><strong>FAISS</strong></td><td>In-memory library</td><td>100M+</td><td>Offline indexing, research</td><td>No native persistence</td></tr>
+</table>
+
+<div class="build-box">
+<div class="build-label">⚡ Build Project</div>
+<h3>Vector Search System Over Real Documents</h3>
+<div class="build-steps">
+<div class="build-step"><div class="step-num">1</div><span>Chunk 50+ docs from Module 09 pipeline → ChromaDB</span></div>
+<div class="build-step"><div class="step-num">2</div><span>Build search with metadata pre-filtering</span></div>
+<div class="build-step"><div class="step-num">3</div><span>Benchmark: measure p50/p95 query latency vs collection size</span></div>
+<div class="build-step"><div class="step-num">4</div><span>Try pgvector as alternative — compare query speed</span></div>
+<div class="build-step"><div class="step-num">5</div><span>Implement delete + re-index pipeline (simulate doc update)</span></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+MODULE 11 — Building RAG Systems
+═══════════════════════════════════════════════ -->
+<div class="module" id="m10">
+<div class="module-header">
+<div class="module-meta">
+<span class="module-num">MODULE 11</span>
+<span class="tag tag-green">RAG</span>
+<span class="tag tag-amber">High Leverage</span>
+</div>
+<h1>Building RAG Systems</h1>
+<p class="module-subtitle">Combine retrieval + generation into a coherent system. Add reranking and hybrid search to push quality from "pretty good" to production-grade.</p>
+</div>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">rag_system.py</span><span class="code-tag production">Full RAG Pipeline</span></div>
+<pre><span class="kw">import</span> anthropic
+<span class="kw">import</span> cohere
+<span class="kw">from</span> rank_bm25 <span class="kw">import</span> BM25Okapi
+
+client_claude = anthropic.Anthropic()
+client_cohere = cohere.Client() <span class="cm"># COHERE_API_KEY</span>
+
+<span class="cm"># ── Hybrid retrieval: vector + BM25 ──</span>
+<span class="kw">class</span> <span class="cl">HybridRetriever</span>:
+<span class="kw">def</span> __init__(self, vector_search_fn, docs: <span class="cl">list</span>[<span class="cl">str</span>]):
+self.vector_search = vector_search_fn
+tokenized = [d.split() <span class="kw">for</span> d <span class="kw">in</span> docs]
+self.bm25 = BM25Okapi(tokenized)
+self.docs = docs
+
+<span class="kw">def</span> <span class="fn">retrieve</span>(self, query: <span class="cl">str</span>, k: <span class="cl">int</span> = <span class="nu">20</span>) -> <span class="cl">list</span>[<span class="cl">dict</span>]:
+<span class="cm"># Vector search</span>
+vec_results = self.vector_search(query, k=k)
+
+<span class="cm"># BM25 search</span>
+bm25_scores = self.bm25.get_scores(query.split())
+bm25_results = [
+{<span class="st">"text"</span>: self.docs[i], <span class="st">"score"</span>: s}
+<span class="kw">for</span> i, s <span class="kw">in</span> <span class="fn">sorted</span>(<span class="fn">enumerate</span>(bm25_scores),
+key=<span class="kw">lambda</span> x: x[<span class="nu">1</span>], reverse=<span class="kw">True</span>)[:k]
+]
+
+<span class="cm"># Reciprocal Rank Fusion (RRF)</span>
+seen = {}
+<span class="kw">for</span> rank, r <span class="kw">in</span> <span class="fn">enumerate</span>(vec_results):
+seen[r[<span class="st">"text"</span>]] = seen.get(r[<span class="st">"text"</span>], <span class="nu">0</span>) + <span class="nu">1</span> / (<span class="nu">60</span> + rank)
+<span class="kw">for</span> rank, r <span class="kw">in</span> <span class="fn">enumerate</span>(bm25_results):
+seen[r[<span class="st">"text"</span>]] = seen.get(r[<span class="st">"text"</span>], <span class="nu">0</span>) + <span class="nu">1</span> / (<span class="nu">60</span> + rank)
+
+<span class="kw">return</span> [
+{<span class="st">"text"</span>: t, <span class="st">"rrf_score"</span>: s}
+<span class="kw">for</span> t, s <span class="kw">in</span> <span class="fn">sorted</span>(seen.items(), key=<span class="kw">lambda</span> x: x[<span class="nu">1</span>], reverse=<span class="kw">True</span>)[:k]
+]
+
+<span class="cm"># ── Reranking with Cohere ──</span>
+<span class="kw">def</span> <span class="fn">rerank</span>(query: <span class="cl">str</span>, candidates: <span class="cl">list</span>[<span class="cl">dict</span>], top_n: <span class="cl">int</span> = <span class="nu">5</span>) -> <span class="cl">list</span>[<span class="cl">dict</span>]:
+texts = [c[<span class="st">"text"</span>] <span class="kw">for</span> c <span class="kw">in</span> candidates]
+result = client_cohere.rerank(
+query=query,
+documents=texts,
+model=<span class="st">"rerank-multilingual-v3.0"</span>, <span class="cm"># handles German!</span>
+top_n=top_n,
+)
+<span class="kw">return</span> [
+{<span class="st">"text"</span>: texts[r.index], <span class="st">"rerank_score"</span>: r.relevance_score}
+<span class="kw">for</span> r <span class="kw">in</span> result.results
+]
+
+<span class="cm"># ── Generation with context injection ──</span>
+RAG_SYSTEM = <span class="st">"""You are an insurance claims assistant.
+Answer the user's question using ONLY the provided context.
+If the answer is not in the context, say "I don't have that information."
+Always cite the source chunk with [Chunk N].
+"""</span>
+
+<span class="kw">def</span> <span class="fn">rag_query</span>(question: <span class="cl">str</span>, retriever: <span class="cl">HybridRetriever</span>) -> <span class="cl">str</span>:
+candidates = retriever.retrieve(question, k=<span class="nu">20</span>)
+top_chunks = rerank(question, candidates, top_n=<span class="nu">5</span>)
+
+context = <span class="st">"\n\n"</span>.join(
+[<span class="st">f"[Chunk {i+1}]: {c['text']}"</span> <span class="kw">for</span> i, c <span class="kw">in</span> <span class="fn">enumerate</span>(top_chunks)]
+)
+prompt = <span class="st">f"&lt;context&gt;\n{context}\n&lt;/context&gt;\n\nQuestion: {question}"</span>
+
+resp = client_claude.messages.create(
+model=<span class="st">"claude-sonnet-4-6"</span>,
+max_tokens=<span class="nu">1024</span>,
+system=RAG_SYSTEM,
+messages=[{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: prompt}],
+)
+<span class="kw">return</span> resp.content[<span class="nu">0</span>].text</pre>
+</div>
+
+<div class="icpa-box">
+<div class="icpa-label">🏭 ICPA Production Metrics</div>
+<p><strong>Retrieval only (BGE-M3 vector):</strong> faithfulness 72% on RAGAS eval<br>
+<strong>+ Cohere Rerank multilingual-v3.0:</strong> faithfulness 91% (+19 points)<br>
+<strong>+ Hybrid BM25+vector (RRF):</strong> context recall +8% on rare terminology<br>
+The reranker is the highest ROI single change in any RAG system.</p>
+</div>
+
+<div class="build-box">
+<div class="build-label">⚡ Build Project</div>
+<h3>Document Q&A Bot on Your Own Data</h3>
+<div class="build-steps">
+<div class="build-step"><div class="step-num">1</div><span>Combine Module 09 chunker + Module 10 vector DB</span></div>
+<div class="build-step"><div class="step-num">2</div><span>Add BM25 hybrid retrieval with RRF scoring</span></div>
+<div class="build-step"><div class="step-num">3</div><span>Add Cohere Rerank (multilingual)</span></div>
+<div class="build-step"><div class="step-num">4</div><span>Test 10 questions → measure: is the answer actually in top-5 chunks?</span></div>
+<div class="build-step"><div class="step-num">5</div><span>Compare vector-only vs hybrid vs hybrid+rerank quality</span></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+MODULE 12 — AI Frameworks
+═══════════════════════════════════════════════ -->
+<div class="module" id="m11">
+<div class="module-header">
+<div class="module-meta">
+<span class="module-num">MODULE 12</span>
+<span class="tag tag-green">RAG</span>
+<span class="tag tag-purple">Frameworks</span>
+</div>
+<h1>AI Frameworks</h1>
+<p class="module-subtitle">LangChain, LlamaIndex, and observability. Know when frameworks accelerate you — and when they hide complexity you need to understand.</p>
+</div>
+
+<h2>Framework vs From-Scratch</h2>
+<table class="compare-table">
+<tr><th></th><th>Framework (LangChain/LlamaIndex)</th><th>From-Scratch</th></tr>
+<tr><td><strong>Speed to MVP</strong></td><td>Hours</td><td>Days</td></tr>
+<tr><td><strong>Debugging</strong></td><td>Hard (abstraction layers)</td><td>Easy</td></tr>
+<tr><td><strong>Customization</strong></td><td>Limited at edges</td><td>Full control</td></tr>
+<tr><td><strong>Observability</strong></td><td>LangSmith built in</td><td>Manual</td></tr>
+<tr><td><strong>Production stability</strong></td><td>Fast-moving API changes</td><td>Your control</td></tr>
+<tr><td><strong>ICPA choice</strong></td><td>LangGraph for orchestration</td><td>FastAPI + custom retrieval</td></tr>
+</table>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">langchain_rag.py</span><span class="code-tag production">Production RAG with Langfuse</span></div>
+<pre><span class="kw">from</span> langchain_anthropic <span class="kw">import</span> ChatAnthropic
+<span class="kw">from</span> langchain_community.vectorstores <span class="kw">import</span> Chroma
+<span class="kw">from</span> langchain.chains <span class="kw">import</span> RetrievalQA
+<span class="kw">from</span> langfuse <span class="kw">import</span> Langfuse
+<span class="kw">from</span> langfuse.callback <span class="kw">import</span> CallbackHandler
+
+<span class="cm"># ── Langfuse observability ──</span>
+langfuse = Langfuse(
+public_key=<span class="st">"lf-public-key"</span>,
+secret_key=<span class="st">"lf-secret-key"</span>,
+host=<span class="st">"https://cloud.langfuse.com"</span>,
+)
+langfuse_handler = CallbackHandler() <span class="cm"># auto-captures all LangChain calls</span>
+
+<span class="cm"># ── RAG chain ──</span>
+llm = ChatAnthropic(model=<span class="st">"claude-sonnet-4-6"</span>, temperature=<span class="nu">0</span>)
+vectorstore = Chroma(persist_directory=<span class="st">"/data/chromadb"</span>, ...)
+retriever = vectorstore.as_retriever(search_kwargs={<span class="st">"k"</span>: <span class="nu">10</span>})
+
+qa_chain = RetrievalQA.from_chain_type(
+llm=llm,
+chain_type=<span class="st">"stuff"</span>,
+retriever=retriever,
+return_source_documents=<span class="kw">True</span>,
+)
+
+<span class="cm"># ── Query with full tracing ──</span>
+result = qa_chain.invoke(
+{<span class="st">"query"</span>: <span class="st">"Welche Unterlagen brauche ich für einen DST?"</span>},
+config={<span class="st">"callbacks"</span>: [langfuse_handler]}, <span class="cm"># ← traces to Langfuse UI</span>
+)
+<span class="fn">print</span>(result[<span class="st">"result"</span>])
+<span class="fn">print</span>([d.metadata <span class="kw">for</span> d <span class="kw">in</span> result[<span class="st">"source_documents"</span>]])
+
+<span class="cm"># ── Log custom metric to Langfuse ──</span>
+trace = langfuse.trace(name=<span class="st">"rag_query"</span>)
+trace.score(name=<span class="st">"faithfulness"</span>, value=<span class="nu">0.91</span>) <span class="cm"># from RAGAS eval</span></pre>
+</div>
+
+<div class="build-box">
+<div class="build-label">⚡ Build Project</div>
+<h3>Production-Style RAG with Logging</h3>
+<div class="build-steps">
+<div class="build-step"><div class="step-num">1</div><span>Wire Module 11 RAG into a LangChain RetrievalQA chain</span></div>
+<div class="build-step"><div class="step-num">2</div><span>Add Langfuse callback handler — view every trace in UI</span></div>
+<div class="build-step"><div class="step-num">3</div><span>Log custom scores: retrieval_k, rerank_score, response_latency</span></div>
+<div class="build-step"><div class="step-num">4</div><span>Create Langfuse dashboard: avg latency, cost/query, error rate</span></div>
+<div class="build-step"><div class="step-num">5</div><span>Compare LangChain overhead vs direct API calls on same benchmark</span></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+MODULE 13 — ML Basics
+═══════════════════════════════════════════════ -->
+<div class="module" id="m12">
+<div class="module-header">
+<div class="module-meta">
+<span class="module-num">MODULE 13</span>
+<span class="tag tag-blue">ML</span>
+<span class="tag tag-green">Framing</span>
+</div>
+<h1>ML Basics & Problem Framing</h1>
+<p class="module-subtitle">Most AI failures are framing failures. Before writing a line of code, nail what success looks like and whether ML is even the right tool.</p>
+</div>
+
+<h2>Is ML the Right Answer?</h2>
+<div class="callout warning">
+<div class="callout-icon">⚠️</div>
+<div class="callout-body">
+<div class="callout-title">The Rule-Based Baseline Test</div>
+<div class="callout-text">Before any ML: can a smart intern write 10 if-else rules that solve 70% of your problem? If yes, implement those first. Rules are fast, debuggable, and don't fail silently. Add ML to handle the long tail. ICPA's TF-IDF fast-path (rule-based routing) handles 65% of emails in 10ms — the LLM handles only the 5% that rules and embeddings can't.</div>
+</div>
+</div>
+
+<h2>Supervised vs Unsupervised</h2>
+<table class="compare-table">
+<tr><th>Type</th><th>Input</th><th>Output</th><th>Examples</th></tr>
+<tr><td><strong>Supervised</strong></td><td>Features + labels</td><td>Prediction</td><td>Claim classification, fraud detection</td></tr>
+<tr><td><strong>Unsupervised</strong></td><td>Features only</td><td>Structure</td><td>Customer segmentation, anomaly detection</td></tr>
+<tr><td><strong>Self-supervised</strong></td><td>Raw text (no labels)</td><td>Representation</td><td>LLMs, BERT embeddings</td></tr>
+<tr><td><strong>Reinforcement</strong></td><td>Environment + reward</td><td>Policy</td><td>RLHF for LLM alignment</td></tr>
+</table>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">problem_frame.py</span><span class="code-tag basic">Problem Definition Template</span></div>
+<pre><span class="cm"># ML Problem Definition Document
+# ─────────────────────────────────────────────────────────</span>
+PROBLEM_DEFINITION = {
+<span class="st">"problem"</span>: <span class="st">"Classify German insurance emails into 5 case types"</span>,
+<span class="st">"business_value"</span>: <span class="st">"Reduce manual triage time from 4min → 30s per email"</span>,
+<span class="st">"ml_type"</span>: <span class="st">"Multiclass text classification (supervised)"</span>,
+<span class="st">"input"</span>: <span class="st">"Email body text (German, 50–2000 chars)"</span>,
+<span class="st">"output"</span>: <span class="st">"case_type ∈ {DST, MDR, MIN, AER, MER}, confidence score"</span>,
+<span class="st">"success_metric"</span>: <span class="st">"F1 macro ≥ 0.90 on held-out test set"</span>,
+<span class="st">"baseline"</span>: <span class="st">"TF-IDF + LogisticRegression (F1=0.83)"</span>,
+<span class="st">"data_available"</span>: <span class="st">"12,000 labeled emails; 60/20/20 split"</span>,
+<span class="st">"constraints"</span>: [
+<span class="st">"Inference must be &lt;100ms"</span>,
+<span class="st">"Model must run on CPU (no GPU on EKS nodes)"</span>,
+<span class="st">"GDPR: no PII in model training data"</span>,
+],
+<span class="st">"non_ml_alternative"</span>: <span class="st">"Keyword rules cover 65%, ML handles remaining 35%"</span>,
+<span class="st">"failure_mode"</span>: <span class="st">"Misclassified MDR → DST causes compliance violation"</span>,
+<span class="st">"monitoring"</span>: <span class="st">"Daily accuracy on live traffic; alert if F1 drops &gt;3%"</span>,
+}</pre>
+</div>
+
+<div class="build-box">
+<div class="build-label">⚡ Build Project</div>
+<h3>ML Problem Definition Document</h3>
+<p>For any real problem you're facing — write the definition document above. The discipline of filling in each field forces clarity before you write a single model.</p>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+MODULE 14 — Core ML Models
+═══════════════════════════════════════════════ -->
+<div class="module" id="m13">
+<div class="module-header">
+<div class="module-meta">
+<span class="module-num">MODULE 14</span>
+<span class="tag tag-blue">ML</span>
+<span class="tag tag-green">Models</span>
+</div>
+<h1>Core ML Models</h1>
+<p class="module-subtitle">The classical models that still power more production systems than transformers. Know them cold — they are fast, interpretable, and often enough.</p>
+</div>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">sklearn_models.py</span><span class="code-tag production">scikit-learn Pipeline</span></div>
+<pre><span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> Pipeline
+<span class="kw">from</span> sklearn.feature_extraction.text <span class="kw">import</span> TfidfVectorizer
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LogisticRegression
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestClassifier, GradientBoostingClassifier
+<span class="kw">from</span> sklearn.neighbors <span class="kw">import</span> KNeighborsClassifier
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split, cross_val_score
+<span class="kw">import</span> xgboost <span class="kw">as</span> xgb
+
+X_train, X_test, y_train, y_test = train_test_split(
+texts, labels, test_size=<span class="nu">0.2</span>, stratify=labels, random_state=<span class="nu">42</span>
+)
+
+<span class="cm"># ── TF-IDF + Logistic Regression (strong text baseline!) ──</span>
+lr_pipeline = Pipeline([
+(<span class="st">"tfidf"</span>, TfidfVectorizer(max_features=<span class="nu">50_000</span>, ngram_range=(<span class="nu">1</span>,<span class="nu">2</span>),
+sublinear_tf=<span class="kw">True</span>)),
+(<span class="st">"clf"</span>, LogisticRegression(C=<span class="nu">1.0</span>, max_iter=<span class="nu">1000</span>, solver=<span class="st">"lbfgs"</span>,
+multi_class=<span class="st">"multinomial"</span>)),
+])
+lr_pipeline.fit(X_train, y_train)
+
+<span class="cm"># ── KNN — simple, interpretable, no training ──</span>
+knn_pipeline = Pipeline([
+(<span class="st">"tfidf"</span>, TfidfVectorizer(max_features=<span class="nu">20_000</span>)),
+(<span class="st">"scaler"</span>, StandardScaler(with_mean=<span class="kw">False</span>)), <span class="cm"># sparse-safe</span>
+(<span class="st">"clf"</span>, KNeighborsClassifier(n_neighbors=<span class="nu">7</span>, metric=<span class="st">"cosine"</span>)),
+])
+
+<span class="cm"># ── XGBoost — tabular data champion ──</span>
+xgb_model = xgb.XGBClassifier(
+n_estimators=<span class="nu">300</span>,
+max_depth=<span class="nu">6</span>,
+learning_rate=<span class="nu">0.05</span>,
+subsample=<span class="nu">0.8</span>,
+colsample_bytree=<span class="nu">0.8</span>,
+use_label_encoder=<span class="kw">False</span>,
+eval_metric=<span class="st">"mlogloss"</span>,
+early_stopping_rounds=<span class="nu">20</span>,
+)
+xgb_model.fit(
+X_train_tabular, y_train,
+eval_set=[(X_test_tabular, y_test)],
+verbose=<span class="kw">False</span>,
+)
+
+<span class="cm"># ── Compare all models ──</span>
+<span class="kw">for</span> name, model <span class="kw">in</span> [(<span class="st">"LR"</span>, lr_pipeline), (<span class="st">"KNN"</span>, knn_pipeline)]:
+cv_scores = cross_val_score(model, texts, labels, cv=<span class="nu">5</span>, scoring=<span class="st">"f1_macro"</span>)
+<span class="fn">print</span>(<span class="st">f"{name}: F1={cv_scores.mean():.3f} ± {cv_scores.std():.3f}"</span>)</pre>
+</div>
+
+<table class="compare-table">
+<tr><th>Model</th><th>Training Speed</th><th>Inference Speed</th><th>Interpretability</th><th>When to Use</th></tr>
+<tr><td>Logistic Regression</td><td>Fast</td><td>Microseconds</td><td>High</td><td>Text classification baseline, linear separable</td></tr>
+<tr><td>KNN</td><td>None (lazy)</td><td>Slow (scales with data)</td><td>High</td><td>Small datasets, anomaly detection</td></tr>
+<tr><td>Decision Tree</td><td>Fast</td><td>Microseconds</td><td>Very High</td><td>Rules extraction, interpretability required</td></tr>
+<tr><td>Random Forest</td><td>Medium</td><td>Fast</td><td>Medium</td><td>Tabular, robust to noise</td></tr>
+<tr><td>XGBoost</td><td>Medium</td><td>Very Fast</td><td>Medium</td><td>Tabular data winner, Kaggle staple</td></tr>
+<tr><td>Transformer</td><td>Slow/GPU</td><td>Medium</td><td>Low</td><td>Complex text, high accuracy required</td></tr>
+</table>
+
+<div class="build-box">
+<div class="build-label">⚡ Build Project</div>
+<h3>Text Classification Model (TF-IDF + LR)</h3>
+<div class="build-steps">
+<div class="build-step"><div class="step-num">1</div><span>Use Kaggle "Consumer Complaints" or any labeled text dataset</span></div>
+<div class="build-step"><div class="step-num">2</div><span>Build TF-IDF + LR pipeline end-to-end</span></div>
+<div class="build-step"><div class="step-num">3</div><span>Tune: max_features, ngram_range, C parameter with GridSearchCV</span></div>
+<div class="build-step"><div class="step-num">4</div><span>Compare LR vs Random Forest vs XGBoost on same features</span></div>
+<div class="build-step"><div class="step-num">5</div><span>Save best model with joblib and expose via simple FastAPI endpoint</span></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+MODULE 15 — Model Evaluation
+═══════════════════════════════════════════════ -->
+<div class="module" id="m14">
+<div class="module-header">
+<div class="module-meta">
+<span class="module-num">MODULE 15</span>
+<span class="tag tag-blue">ML</span>
+<span class="tag tag-red">Evaluation</span>
+</div>
+<h1>Model Evaluation</h1>
+<p class="module-subtitle">Accuracy is a lie when classes are imbalanced. Master the metrics that actually matter — and the diagnostics that tell you what to fix.</p>
+</div>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">evaluation.py</span><span class="code-tag production">Full Eval Report</span></div>
+<pre><span class="kw">from</span> sklearn.metrics <span class="kw">import</span> (
+classification_report, confusion_matrix,
+roc_auc_score, precision_recall_curve,
+RocCurveDisplay
+)
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> StratifiedKFold, learning_curve
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+y_pred = model.predict(X_test)
+y_proba = model.predict_proba(X_test)
+
+<span class="cm"># ── Comprehensive report ──</span>
+<span class="fn">print</span>(classification_report(y_test, y_pred, digits=<span class="nu">4</span>))
+<span class="cm"># Output: precision / recall / f1 per class + macro/weighted avg</span>
+
+<span class="cm"># ── When to use which metric ──</span>
+<span class="cm"># Accuracy: ONLY if classes balanced</span>
+<span class="cm"># Precision: when False Positives are costly (spam filter)</span>
+<span class="cm"># Recall: when False Negatives are costly (cancer screening)</span>
+<span class="cm"># F1: balanced; most common for text classification</span>
+<span class="cm"># ROC-AUC: discrimination ability; not sensitive to threshold</span>
+
+<span class="cm"># ── Cross-validation (5-fold stratified) ──</span>
+skf = StratifiedKFold(n_splits=<span class="nu">5</span>, shuffle=<span class="kw">True</span>, random_state=<span class="nu">42</span>)
+cv_results = cross_val_score(model, X, y, cv=skf, scoring=<span class="st">"f1_macro"</span>)
+<span class="fn">print</span>(<span class="st">f"CV F1: {cv_results.mean():.4f} ± {cv_results.std():.4f}"</span>)
+<span class="cm"># High std → unstable model; consider more data or simpler model</span>
+
+<span class="cm"># ── Learning curve — diagnose over/underfitting ──</span>
+train_sizes, train_scores, val_scores = learning_curve(
+model, X, y,
+train_sizes=np.linspace(<span class="nu">0.1</span>, <span class="nu">1.0</span>, <span class="nu">10</span>),
+cv=skf,
+scoring=<span class="st">"f1_macro"</span>,
+n_jobs=-<span class="nu">1</span>,
+)
+<span class="cm"># If train >> val: overfitting → regularize, more data</span>
+<span class="cm"># If train ≈ val but both low: underfitting → richer features, bigger model</span>
+
+<span class="cm"># ── Confusion matrix for class-level diagnosis ──</span>
+cm = confusion_matrix(y_test, y_pred, labels=[<span class="st">"DST"</span>,<span class="st">"MDR"</span>,<span class="st">"MIN"</span>,<span class="st">"AER"</span>,<span class="st">"MER"</span>])
+<span class="cm"># Look for off-diagonal clusters: DST↔MIN confusion = fix their features</span></pre>
+</div>
+
+<table class="compare-table">
+<tr><th>Scenario</th><th>Right Metric</th><th>Why</th></tr>
+<tr><td>Insurance fraud detection (1% fraud rate)</td><td>Recall + F1</td><td>Missing fraud (FN) costs far more than false alarm (FP)</td></tr>
+<tr><td>Email routing (balanced 5 classes)</td><td>F1 Macro</td><td>Each class equally important</td></tr>
+<tr><td>Ad click prediction</td><td>ROC-AUC</td><td>Need to rank, not classify at fixed threshold</td></tr>
+<tr><td>Medical diagnosis screening</td><td>Recall first</td><td>False negatives have life consequences</td></tr>
+</table>
+
+<div class="build-box">
+<div class="build-label">⚡ Build Project</div>
+<h3>Evaluation Report for Your Classifier</h3>
+<div class="build-steps">
+<div class="build-step"><div class="step-num">1</div><span>Generate full classification_report, confusion matrix, learning curve</span></div>
+<div class="build-step"><div class="step-num">2</div><span>Identify the worst-performing class → investigate misclassified examples</span></div>
+<div class="build-step"><div class="step-num">3</div><span>Plot learning curve → diagnose overfit/underfit</span></div>
+<div class="build-step"><div class="step-num">4</div><span>Write 1-page eval report: findings + recommended next step</span></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+MODULE 16 — ML for AI Engineers
+═══════════════════════════════════════════════ -->
+<div class="module" id="m15">
+<div class="module-header">
+<div class="module-meta">
+<span class="module-num">MODULE 16</span>
+<span class="tag tag-blue">ML</span>
+<span class="tag tag-purple">Advanced</span>
+</div>
+<h1>ML for AI Engineers</h1>
+<p class="module-subtitle">Where classical ML meets LLMs — embedding fine-tuning, reranker training, and the fine-tuning vs RAG decision framework.</p>
+</div>
+
+<h2>Fine-Tuning vs RAG Decision</h2>
+<table class="compare-table">
+<tr><th>Factor</th><th>Choose Fine-Tuning</th><th>Choose RAG</th></tr>
+<tr><td>Knowledge type</td><td>Output format / style / tone</td><td>Current facts, document-based answers</td></tr>
+<tr><td>Data updates</td><td>Stable (changes rarely)</td><td>Dynamic (updated frequently)</td></tr>
+<tr><td>Explainability</td><td>Not required</td><td>Required (cite sources)</td></tr>
+<tr><td>Cost</td><td>High upfront, low inference</td><td>Low upfront, per-query retrieval cost</td></tr>
+<tr><td>Data volume</td><td>&gt;1000 labeled examples</td><td>Any document collection</td></tr>
+<tr><td>ICPA example</td><td>Classification (case type)</td><td>Policy Q&A (document grounding)</td></tr>
+</table>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">reranker_training.py</span><span class="code-tag enterprise">Cross-Encoder Reranker</span></div>
+<pre><span class="kw">from</span> sentence_transformers <span class="kw">import</span> CrossEncoder
+<span class="kw">from</span> sentence_transformers.cross_encoder.evaluation <span class="kw">import</span> CEBinaryClassificationEvaluator
+
+<span class="cm"># ── Train a domain-specific reranker ──</span>
+<span class="cm"># Training data: (query, document, label) triplets</span>
+<span class="cm"># label=1: relevant, label=0: not relevant</span>
+train_samples = [
+(<span class="st">"Schaden melden"</span>, <span class="st">"Schadensanzeige Formular..."</span>, <span class="nu">1</span>),
+(<span class="st">"Schaden melden"</span>, <span class="st">"Beitragszahlung Info..."</span>, <span class="nu">0</span>),
+...
+]
+
+model = CrossEncoder(
+<span class="st">"cross-encoder/ms-marco-MiniLM-L-6-v2"</span>, <span class="cm"># start from pretrained</span>
+num_labels=<span class="nu">1</span>,
+)
+
+model.fit(
+train_dataloader=...,
+epochs=<span class="nu">3</span>,
+warmup_steps=<span class="nu">100</span>,
+output_path=<span class="st">"./insurance-reranker"</span>,
+)
+
+<span class="cm"># ── Inference ──</span>
+scores = model.predict([
+(<span class="st">"Schaden melden"</span>, doc) <span class="kw">for</span> doc <span class="kw">in</span> candidate_docs
+])
+ranked = <span class="fn">sorted</span>(<span class="fn">zip</span>(candidate_docs, scores), key=<span class="kw">lambda</span> x: x[<span class="nu">1</span>], reverse=<span class="kw">True</span>)
+
+<span class="cm"># ── QLoRA fine-tuning decision: use when ──</span>
+<span class="cm"># - You need specialized output FORMAT (structured JSON always)</span>
+<span class="cm"># - Domain terminology not in base model (NAND flash, specific legal terms)</span>
+<span class="cm"># - Response style requirements (terse, formal German insurance language)</span>
+<span class="cm"># Do NOT use for: injecting new facts → that's RAG's job</span></pre>
+</div>
+
+<div class="build-box">
+<div class="build-label">⚡ Build Project</div>
+<h3>ML-Enhanced Reranker Plugged into RAG</h3>
+<div class="build-steps">
+<div class="build-step"><div class="step-num">1</div><span>Create 200 (query, doc, relevance) training pairs from your domain</span></div>
+<div class="build-step"><div class="step-num">2</div><span>Fine-tune CrossEncoder on pairs</span></div>
+<div class="build-step"><div class="step-num">3</div><span>Plug into Module 11 RAG pipeline: custom reranker vs Cohere</span></div>
+<div class="build-step"><div class="step-num">4</div><span>Benchmark NDCG@5 before and after fine-tuning</span></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+MODULE 17 — Agentic Workflows
+═══════════════════════════════════════════════ -->
+<div class="module" id="m16">
+<div class="module-header">
+<div class="module-meta">
+<span class="module-num">MODULE 17</span>
+<span class="tag tag-purple">Agents</span>
+<span class="tag tag-amber">High Leverage</span>
+</div>
+<h1>Agentic Workflows</h1>
+<p class="module-subtitle">Agents are LLMs in a loop with tools. They're powerful when the task is non-linear and uncertain — and catastrophic when you don't bound them properly.</p>
+</div>
+
+<h2>Agent Architectures</h2>
+<table class="compare-table">
+<tr><th>Pattern</th><th>Structure</th><th>Best For</th><th>Risk</th></tr>
+<tr><td>ReAct</td><td>Reason → Act → Observe loop</td><td>Research, multi-step problems</td><td>Loops, high token cost</td></tr>
+<tr><td>Plan-and-Execute</td><td>Plan all steps, then execute</td><td>Structured workflows</td><td>Rigid plan may fail mid-way</td></tr>
+<tr><td>LangGraph StateGraph</td><td>Nodes + edges + state machine</td><td>Production multi-agent</td><td>Complexity overhead</td></tr>
+<tr><td>Supervisor</td><td>Router LLM + specialist agents</td><td>Diverse task types</td><td>Routing errors cascade</td></tr>
+</table>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">langgraph_agent.py</span><span class="code-tag enterprise">LangGraph StateGraph (ICPA-style)</span></div>
+<pre><span class="kw">from</span> langgraph.graph <span class="kw">import</span> StateGraph, END
+<span class="kw">from</span> langgraph.prebuilt <span class="kw">import</span> ToolNode
+<span class="kw">from</span> typing <span class="kw">import</span> TypedDict, Annotated
+<span class="kw">import</span> operator
+
+<span class="cm"># ── State schema ──</span>
+<span class="kw">class</span> <span class="cl">ClaimsState</span>(TypedDict):
+email: <span class="cl">str</span>
+case_type: <span class="cl">str</span>
+extracted_data: <span class="cl">dict</span>
+documents: <span class="cl">list</span>[<span class="cl">str</span>] <span class="cm"># retrieved chunks</span>
+final_answer: <span class="cl">str</span>
+messages: Annotated[<span class="cl">list</span>, operator.add] <span class="cm"># append semantics</span>
+
+<span class="cm"># ── Node functions ──</span>
+<span class="kw">def</span> <span class="fn">classify_node</span>(state: <span class="cl">ClaimsState</span>) -> <span class="cl">ClaimsState</span>:
+case_type = classify_email(state[<span class="st">"email"</span>])
+<span class="kw">return</span> {**state, <span class="st">"case_type"</span>: case_type}
+
+<span class="kw">def</span> <span class="fn">retrieve_node</span>(state: <span class="cl">ClaimsState</span>) -> <span class="cl">ClaimsState</span>:
+docs = rag_search(state[<span class="st">"email"</span>], case_type=state[<span class="st">"case_type"</span>])
+<span class="kw">return</span> {**state, <span class="st">"documents"</span>: docs}
+
+<span class="kw">def</span> <span class="fn">generate_node</span>(state: <span class="cl">ClaimsState</span>) -> <span class="cl">ClaimsState</span>:
+answer = rag_generate(state[<span class="st">"email"</span>], state[<span class="st">"documents"</span>])
+<span class="kw">return</span> {**state, <span class="st">"final_answer"</span>: answer}
+
+<span class="kw">def</span> <span class="fn">should_escalate</span>(state: <span class="cl">ClaimsState</span>) -> <span class="cl">str</span>:
+<span class="cm"># Routing function: return node name to go to next</span>
+<span class="kw">if</span> state[<span class="st">"case_type"</span>] == <span class="st">"MDR"</span>: <span class="cm"># medical — always human review</span>
+<span class="kw">return</span> <span class="st">"human_review"</span>
+<span class="kw">return</span> <span class="st">"generate"</span>
+
+<span class="cm"># ── Build graph ──</span>
+graph = StateGraph(ClaimsState)
+graph.add_node(<span class="st">"classify"</span>, classify_node)
+graph.add_node(<span class="st">"retrieve"</span>, retrieve_node)
+graph.add_node(<span class="st">"generate"</span>, generate_node)
+graph.add_node(<span class="st">"human_review"</span>, <span class="kw">lambda</span> s: {**s, <span class="st">"final_answer"</span>: <span class="st">"Escalated"</span>})
+
+graph.set_entry_point(<span class="st">"classify"</span>)
+graph.add_edge(<span class="st">"classify"</span>, <span class="st">"retrieve"</span>)
+graph.add_conditional_edges(<span class="st">"retrieve"</span>, should_escalate)
+graph.add_edge(<span class="st">"generate"</span>, END)
+graph.add_edge(<span class="st">"human_review"</span>, END)
+
+app = graph.compile()
+result = app.invoke({<span class="st">"email"</span>: email_text, <span class="st">"messages"</span>: []})</pre>
+</div>
+
+<div class="callout danger">
+<div class="callout-icon">🚨</div>
+<div class="callout-body">
+<div class="callout-title">When Agents Are Wrong</div>
+<div class="callout-text">Agents are NOT the answer for: deterministic workflows (use functions), latency-sensitive paths (each agent turn = 500ms+), or tasks where failure is irreversible (financial transactions). ICPA's 9-agent system routes the hardest 5% of emails. The other 95% are handled by deterministic TF-IDF and vector retrieval — no agent loop needed, no risk of loops or cascading errors.</div>
+</div>
+</div>
+
+<div class="build-box">
+<div class="build-label">⚡ Build Project</div>
+<h3>Agent That Automates a Real Workflow</h3>
+<div class="build-steps">
+<div class="build-step"><div class="step-num">1</div><span>Pick a 3–5 step workflow (email → classify → retrieve → respond)</span></div>
+<div class="build-step"><div class="step-num">2</div><span>Implement as LangGraph StateGraph with typed state</span></div>
+<div class="build-step"><div class="step-num">3</div><span>Add conditional routing (edge cases → human review)</span></div>
+<div class="build-step"><div class="step-num">4</div><span>Add max_iterations guard to prevent infinite loops</span></div>
+<div class="build-step"><div class="step-num">5</div><span>Trace every run in Langfuse → visualize graph execution</span></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+MODULE 18 — Evaluation & Optimization
+═══════════════════════════════════════════════ -->
+<div class="module" id="m17">
+<div class="module-header">
+<div class="module-meta">
+<span class="module-num">MODULE 18</span>
+<span class="tag tag-red">Evaluation</span>
+<span class="tag tag-green">Optimization</span>
+</div>
+<h1>Evaluation & Optimization</h1>
+<p class="module-subtitle">You can't improve what you don't measure. LLM-as-judge, golden datasets, caching, and prompt compression — the levers that drive production quality and cost down.</p>
+</div>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">ragas_eval.py</span><span class="code-tag production">RAGAS Evaluation</span></div>
+<pre><span class="kw">from</span> ragas <span class="kw">import</span> evaluate
+<span class="kw">from</span> ragas.metrics <span class="kw">import</span> (
+faithfulness, <span class="cm"># answer grounded in retrieved context?</span>
+answer_relevancy, <span class="cm"># answer relevant to question?</span>
+context_recall, <span class="cm"># did retrieval find all needed info?</span>
+context_precision, <span class="cm"># were retrieved chunks actually useful?</span>
+)
+<span class="kw">from</span> datasets <span class="kw">import</span> Dataset
+
+<span class="cm"># ── Golden dataset (build this manually first!) ──</span>
+golden = Dataset.from_dict({
+<span class="st">"question"</span>: [<span class="st">"Welche Unterlagen für DST?"</span>, ...],
+<span class="st">"answer"</span>: [<span class="st">"Sie benötigen: 1. Schadensformular..."</span>, ...],
+<span class="st">"contexts"</span>: [[<span class="st">"Schadensformular DST-01..."</span>], ...], <span class="cm"># retrieved chunks</span>
+<span class="st">"ground_truth"</span>: [<span class="st">"Schadensformular, Fotos, Kostenvoranschlag"</span>, ...],
+})
+
+result = evaluate(
+golden,
+metrics=[faithfulness, answer_relevancy, context_recall, context_precision],
+)
+<span class="fn">print</span>(result)
+<span class="cm"># ICPA baseline: faithfulness=0.72, after Cohere Rerank: faithfulness=0.91</span>
+
+<span class="cm"># ── LLM-as-judge ──</span>
+JUDGE_PROMPT = <span class="st">"""Rate this answer on faithfulness (0-1):
+Question: {question}
+Context: {context}
+Answer: {answer}
+
+A faithful answer only uses information from the context.
+Return ONLY a JSON: {{"score": 0.XX, "reason": "..."}}"""</span>
+
+<span class="kw">def</span> <span class="fn">llm_judge</span>(question: <span class="cl">str</span>, context: <span class="cl">str</span>, answer: <span class="cl">str</span>) -> <span class="cl">float</span>:
+resp = client.messages.create(
+model=<span class="st">"claude-haiku-4-5"</span>, <span class="cm"># cheap judge model</span>
+max_tokens=<span class="nu">128</span>,
+messages=[{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: JUDGE_PROMPT.format(
+question=question, context=context, answer=answer)}],
+)
+<span class="kw">return</span> json.loads(resp.content[<span class="nu">0</span>].text)[<span class="st">"score"</span>]</pre>
+</div>
+
+<h2>Cost & Latency Optimization</h2>
+<div class="code-block">
+<div class="code-header"><span class="code-label">optimization.py</span><span class="code-tag enterprise">Caching + Compression</span></div>
+<pre><span class="kw">import</span> hashlib
+<span class="kw">import</span> redis
+
+redis_client = redis.Redis(host=<span class="st">"localhost"</span>, port=<span class="nu">6379</span>, decode_responses=<span class="kw">True</span>)
+
+<span class="cm"># ── Semantic cache (cache similar queries, not just exact matches) ──</span>
+<span class="kw">def</span> <span class="fn">cache_key</span>(prompt: <span class="cl">str</span>) -> <span class="cl">str</span>:
+<span class="kw">return</span> <span class="st">f"llm:{hashlib.sha256(prompt.encode()).hexdigest()[:16]}"</span>
+
+<span class="kw">def</span> <span class="fn">cached_complete</span>(prompt: <span class="cl">str</span>, ttl: <span class="cl">int</span> = <span class="nu">3600</span>) -> <span class="cl">str</span>:
+key = cache_key(prompt)
+cached = redis_client.get(key)
+<span class="kw">if</span> cached:
+<span class="kw">return</span> cached <span class="cm"># ~0ms vs ~800ms</span>
+result, _ = llm_client.complete(prompt)
+redis_client.setex(key, ttl, result)
+<span class="kw">return</span> result
+
+<span class="cm"># ── Prompt compression with LLMLingua ──</span>
+<span class="kw">from</span> llmlingua <span class="kw">import</span> PromptCompressor
+
+compressor = PromptCompressor(model_name=<span class="st">"microsoft/llmlingua-2-bert-base-multilingual"</span>)
+
+<span class="kw">def</span> <span class="fn">compress_context</span>(context: <span class="cl">str</span>, ratio: <span class="cl">float</span> = <span class="nu">0.5</span>) -> <span class="cl">str</span>:
+result = compressor.compress_prompt(
+context,
+rate=ratio, <span class="cm"># keep 50% of tokens</span>
+force_tokens=[<span class="st">"Schaden"</span>, <span class="st">"Anspruch"</span>], <span class="cm"># never compress domain terms</span>
+)
+<span class="kw">return</span> result[<span class="st">"compressed_prompt"</span>]
+<span class="cm"># 50% compression = 50% less cost on context tokens</span>
+<span class="cm"># Quality impact: ~2-4% faithfulness drop (measure on your eval set!)</span></pre>
+</div>
+
+<div class="metrics-grid">
+<div class="metric-card"><div class="val">40–60%</div><div class="desc">cost saved via semantic caching</div></div>
+<div class="metric-card"><div class="val">50%</div><div class="desc">token reduction via LLMLingua</div></div>
+<div class="metric-card"><div class="val">5–8×</div><div class="desc">latency improvement with cache hit</div></div>
+<div class="metric-card"><div class="val">~2%</div><div class="desc">quality drop at 50% compression</div></div>
+</div>
+
+<div class="build-box">
+<div class="build-label">⚡ Build Project</div>
+<h3>Evaluation and Cost Analysis Report</h3>
+<div class="build-steps">
+<div class="build-step"><div class="step-num">1</div><span>Build golden dataset of 50 Q&A pairs from your domain</span></div>
+<div class="build-step"><div class="step-num">2</div><span>Run RAGAS eval: faithfulness, answer_relevancy, context_recall</span></div>
+<div class="build-step"><div class="step-num">3</div><span>Implement Redis semantic cache → measure hit rate</span></div>
+<div class="build-step"><div class="step-num">4</div><span>Add LLMLingua compression at 50% ratio → re-run RAGAS</span></div>
+<div class="build-step"><div class="step-num">5</div><span>Write report: cost/quality trade-off at each optimization level</span></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+MODULE 19 — Production Readiness
+═══════════════════════════════════════════════ -->
+<div class="module" id="m18">
+<div class="module-header">
+<div class="module-meta">
+<span class="module-num">MODULE 19</span>
+<span class="tag tag-green">Production</span>
+<span class="tag tag-red">Security</span>
+</div>
+<h1>Production Readiness</h1>
+<p class="module-subtitle">Logging, monitoring, Docker, responsible AI. The gap between a working prototype and a production system is enormous — bridge it deliberately.</p>
+</div>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">production_app.py</span><span class="code-tag enterprise">FastAPI + OTel + Guardrails</span></div>
+<pre><span class="kw">from</span> fastapi <span class="kw">import</span> FastAPI, HTTPException, Request
+<span class="kw">from</span> opentelemetry <span class="kw">import</span> trace
+<span class="kw">from</span> opentelemetry.exporter.otlp.proto.grpc.trace_exporter <span class="kw">import</span> OTLPSpanExporter
+<span class="kw">from</span> opentelemetry.sdk.trace <span class="kw">import</span> TracerProvider
+<span class="kw">from</span> opentelemetry.sdk.trace.export <span class="kw">import</span> BatchSpanProcessor
+<span class="kw">import</span> structlog
+<span class="kw">import</span> re
+
+<span class="cm"># ── Structured logging ──</span>
+log = structlog.get_logger()
+
+<span class="cm"># ── OpenTelemetry tracing ──</span>
+provider = TracerProvider()
+provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))
+trace.set_tracer_provider(provider)
+tracer = trace.get_tracer(<span class="st">"icpa.claims_api"</span>)
+
+<span class="cm"># ── Prompt injection guardrails ──</span>
+INJECTION_PATTERNS = [
+<span class="st">r"ignore (all |previous |prior )?instructions"</span>,
+<span class="st">r"you are now"</span>,
+<span class="st">r"system prompt"</span>,
+<span class="st">r"jailbreak"</span>,
+<span class="st">r"&lt;/?system&gt;"</span>,
+]
+
+<span class="kw">def</span> <span class="fn">detect_injection</span>(text: <span class="cl">str</span>) -> <span class="cl">bool</span>:
+text_lower = text.lower()
+<span class="kw">return</span> <span class="fn">any</span>(re.search(p, text_lower) <span class="kw">for</span> p <span class="kw">in</span> INJECTION_PATTERNS)
+
+<span class="cm"># ── PII detection before LLM ──</span>
+<span class="kw">def</span> <span class="fn">has_pii</span>(text: <span class="cl">str</span>) -> <span class="cl">bool</span>:
+pii_patterns = [<span class="st">r"\b[A-Z]{2}\d{2}[A-Z0-9]+\b"</span>, <span class="st">r"\b\d{3}-\d{2}-\d{4}\b"</span>]
+<span class="kw">return</span> <span class="fn">any</span>(re.search(p, text) <span class="kw">for</span> p <span class="kw">in</span> pii_patterns)
+
+<span class="cm"># ── FastAPI app ──</span>
+app = FastAPI(title=<span class="st">"ICPA Claims API"</span>, version=<span class="st">"1.0.0"</span>)
+
+@app.post(<span class="st">"/classify"</span>)
+<span class="kw">async def</span> <span class="fn">classify</span>(request: Request, body: dict):
+email_text = body.get(<span class="st">"email"</span>, <span class="st">""</span>)
+
+<span class="kw">with</span> tracer.start_as_current_span(<span class="st">"classify_email"</span>) <span class="kw">as</span> span:
+span.set_attribute(<span class="st">"email.length"</span>, <span class="fn">len</span>(email_text))
+
+<span class="kw">if</span> <span class="fn">detect_injection</span>(email_text):
+log.warning(<span class="st">"prompt_injection_detected"</span>, ip=request.client.host)
+<span class="kw">raise</span> HTTPException(<span class="nu">400</span>, <span class="st">"Invalid input detected"</span>)
+
+<span class="kw">if</span> <span class="fn">has_pii</span>(email_text):
+email_text = redact_pii(email_text) <span class="cm"># GDPR: redact before LLM</span>
+
+result = classify_email(email_text)
+
+span.set_attribute(<span class="st">"case_type"</span>, result.case_type)
+span.set_attribute(<span class="st">"confidence"</span>, result.confidence)
+log.info(<span class="st">"classified"</span>, case_type=result.case_type, confidence=result.confidence)
+
+<span class="kw">return</span> result.model_dump()</pre>
+</div>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">Dockerfile</span><span class="code-tag production">Multi-stage Docker Build</span></div>
+<pre><span class="cm"># ── Multi-stage: small final image ──</span>
+FROM python:<span class="nu">3.12</span>-slim <span class="kw">AS</span> builder
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt --target /install
+
+FROM python:<span class="nu">3.12</span>-slim
+WORKDIR /app
+COPY --from=builder /install /usr/lib/python3.12/site-packages
+COPY . .
+
+<span class="cm"># Non-root user for security</span>
+RUN adduser --disabled-password --gecos <span class="st">""</span> appuser
+USER appuser
+
+EXPOSE <span class="nu">8000</span>
+ENV PYTHONPATH=/app \
+PYTHONUNBUFFERED=<span class="nu">1</span>
+
+HEALTHCHECK --interval=<span class="nu">30</span>s --timeout=<span class="nu">5</span>s \
+CMD curl -f http://localhost:<span class="nu">8000</span>/health || exit <span class="nu">1</span>
+
+CMD [<span class="st">"uvicorn"</span>, <span class="st">"app.main:app"</span>, <span class="st">"--host"</span>, <span class="st">"0.0.0.0"</span>, <span class="st">"--port"</span>, <span class="st">"8000"</span>,
+<span class="st">"--workers"</span>, <span class="st">"4"</span>]</pre>
+</div>
+
+<div class="callout enterprise">
+<div class="callout-icon">🏢</div>
+<div class="callout-body">
+<div class="callout-title">Enterprise Production Checklist</div>
+<div class="callout-text">
+✅ Structured logging (structlog/loguru) with correlation IDs<br>
+✅ Distributed tracing (OpenTelemetry → Grafana Tempo or Datadog)<br>
+✅ Prometheus metrics: request latency, error rate, token usage<br>
+✅ Prompt versioning in registry with rollback capability<br>
+✅ Input validation + prompt injection detection<br>
+✅ PII redaction before LLM calls (GDPR Article 25)<br>
+✅ Rate limiting per user/API key<br>
+✅ Graceful degradation: if LLM fails → fall back to rule-based
+</div>
+</div>
+</div>
+
+<div class="build-box">
+<div class="build-label">⚡ Build Project</div>
+<h3>Deployed AI App with Observability</h3>
+<div class="build-steps">
+<div class="build-step"><div class="step-num">1</div><span>Wrap Module 11 RAG in a FastAPI app with /query + /health endpoints</span></div>
+<div class="build-step"><div class="step-num">2</div><span>Add structlog + OpenTelemetry tracing</span></div>
+<div class="build-step"><div class="step-num">3</div><span>Add prompt injection detection + PII redaction middleware</span></div>
+<div class="build-step"><div class="step-num">4</div><span>Dockerize with multi-stage build + non-root user</span></div>
+<div class="build-step"><div class="step-num">5</div><span>Deploy to Railway, Fly.io, or AWS EKS — share public URL</span></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+MODULE 20 — Capstone & Portfolio
+═══════════════════════════════════════════════ -->
+<div class="module" id="m19">
+<div class="module-header">
+<div class="module-meta">
+<span class="module-num">MODULE 20</span>
+<span class="tag tag-amber">Capstone</span>
+<span class="tag tag-green">Portfolio</span>
+</div>
+<h1>Capstone & Portfolio</h1>
+<p class="module-subtitle">Ship something real. One end-to-end project with a clear problem, honest evals, and documented trade-offs is worth 10 toy notebooks.</p>
+</div>
+
+<h2>Capstone Framework</h2>
+<div class="code-block">
+<div class="code-header"><span class="code-label">capstone_onepager.md</span><span class="code-tag production">Portfolio One-Pager Template</span></div>
+<pre><span class="cm"># Project: [Name]</span>
+
+<span class="cm">## Problem</span>
+One sentence: What real problem does this solve, for whom, and at what scale?
+
+<span class="cm">## Architecture</span>
+ASCII diagram of the system:
+
+User Query → FastAPI → [TF-IDF fast-path (65%)] → Response
+→ [Vector + Rerank RAG (30%)] → Response
+→ [LangGraph Agent (5%)] → Response
+
+<span class="cm">## Key Technical Decisions</span>
+1. WHY BGE-M3 over text-embedding-3-small: multilingual German support
+2. WHY hybrid BM25+vector: +8% recall on technical terminology
+3. WHY LangGraph over custom loop: built-in state persistence + tracing
+4. WHY Cohere Rerank: +19% faithfulness, ROI justified by 5k emails/day
+
+<span class="cm">## Evaluation Results</span>
+| Metric | Before | After | Delta |
+|-----------------|--------|--------|--------|
+| Faithfulness | 0.72 | 0.91 | +26% |
+| Latency P95 | 4.2s | 1.8s | -57% |
+| Cost/1k queries | $2.40 | $0.85 | -65% |
+| Manual review % | 100% | 5% | -95% |
+
+<span class="cm">## Trade-offs & Honest Limitations</span>
+- Cohere Rerank adds 150ms latency (acceptable for insurance SLA of &lt;3s)
+- BGE-M3 embedding takes 180MB RAM; constrained on small K8s pods
+- LLM fallback only handles 5% of emails; edge cases in MER type still ~15% error
+
+<span class="cm">## What I Would Do With More Time</span>
+- RAGAS CI/CD gate in GitHub Actions
+- Fine-tuned CrossEncoder reranker on domain pairs
+- GraphRAG for multi-hop policy questions</pre>
+</div>
+
+<h2>GitHub Portfolio Structure</h2>
+<div class="code-block">
+<div class="code-header"><span class="code-label">repo structure</span><span class="code-tag production">Recommended Layout</span></div>
+<pre>capstone-claims-ai/
+├── README.md ← your one-pager (the hiring filter)
+├── docs/
+│ ├── architecture.md
+│ ├── evaluation_report.md
+│ └── trade_offs.md
+├── data/
+│ ├── raw/ ← gitignored
+│ └── processed/ ← gitignored; instructions only
+├── notebooks/
+│ └── 01_eda.ipynb ← shows thinking, not just code
+├── src/
+│ ├── ingestion/
+│ ├── retrieval/
+│ ├── generation/
+│ └── evaluation/
+├── tests/
+│ ├── unit/
+│ └── integration/
+├── evals/
+│ └── golden_dataset.jsonl ← THIS is what shows rigor
+├── Dockerfile
+├── docker-compose.yml
+└── pyproject.toml</pre>
+</div>
+
+<h2>Capstone Ideas Ranked by Impact</h2>
+<table class="compare-table">
+<tr><th>Idea</th><th>Tech Stack</th><th>Differentiator</th><th>SanDisk Relevance</th></tr>
+<tr><td>Storage Firmware Q&A Bot</td><td>RAG + ChromaDB + FastAPI</td><td>Domain: NAND flash specs</td><td>⭐⭐⭐ High</td></tr>
+<tr><td>Sensor Log Anomaly Detector</td><td>Pandas + XGBoost + streaming</td><td>Time series + ML</td><td>⭐⭐⭐ High</td></tr>
+<tr><td>Multi-language Claims Classifier</td><td>BGE-M3 + LangGraph + Langfuse</td><td>German/English multilingual</td><td>⭐⭐ Medium</td></tr>
+<tr><td>Fine-tuning Dataset Builder</td><td>Claude API + Pydantic + RAGAS</td><td>Synthetic data generation</td><td>⭐⭐ Medium</td></tr>
+<tr><td>PDF Technical Doc Search</td><td>RAG + Rerank + Cohere</td><td>Engineering spec retrieval</td><td>⭐⭐⭐ High</td></tr>
+</table>
+
+<div class="callout success">
+<div class="callout-icon">🎯</div>
+<div class="callout-body">
+<div class="callout-title">What Makes a Portfolio-Grade Project</div>
+<div class="callout-text">
+<strong>NOT:</strong> "I built a RAG chatbot" with no numbers.<br>
+<strong>YES:</strong> "I built a RAG system for NAND flash firmware docs. Hybrid BM25+vector retrieval gave 23% better recall vs vector-only. Cohere Rerank added 19% faithfulness. P95 query latency is 1.4s on 50K documents. Cost is $0.003 per query. Eval set: 100 golden Q&A pairs, RAGAS faithfulness 0.89."<br><br>
+<strong>Numbers + decisions + trade-offs = engineering credibility.</strong>
+</div>
+</div>
+</div>
+
+<div class="build-box">
+<div class="build-label">⚡ Capstone Project</div>
+<h3>End-to-End AI Product on GitHub</h3>
+<div class="build-steps">
+<div class="build-step"><div class="step-num">1</div><span>Pick a domain problem with real documents you can access</span></div>
+<div class="build-step"><div class="step-num">2</div><span>Apply modules 1-19: clean data → chunk → embed → RAG → eval → deploy</span></div>
+<div class="build-step"><div class="step-num">3</div><span>Build golden eval dataset (min 50 Q&A pairs) and run RAGAS</span></div>
+<div class="build-step"><div class="step-num">4</div><span>Write architecture one-pager with honest trade-offs</span></div>
+<div class="build-step"><div class="step-num">5</div><span>Dockerize and deploy — live URL in README</span></div>
+<div class="build-step"><div class="step-num">6</div><span>Add GitHub Actions: tests + RAGAS CI gate on every PR</span></div>
+</div>
+</div>
+
+<div class="impact-row">
+<div class="impact-label">Business</div>
+<div class="impact-content">
+<p>💼 <strong>One strong capstone beats 10 tutorial projects.</strong> Hiring managers at SanDisk, Aleph Alpha, or Celonis read your README in 90 seconds. If they see specific metrics, clear architecture decisions, and honest trade-off analysis — that signals senior engineering judgment. "Built a RAG chatbot" is forgettable. "Reduced firmware support ticket resolution time by 60% with hybrid RAG on 50K NAND flash spec pages, RAGAS faithfulness 0.91, deployed on EKS, $0.003/query" gets a call.</p>
+<p>🇩🇪 <strong>Germany EU Blue Card context:</strong> German employers specifically value documented, measured engineering work. Write your README in both English and German. Show GDPR compliance. Mention multilingual capability. This directly maps to your target employer criteria at Aleph Alpha (sovereign AI) and Munich Re (insurance AI).</p>
+</div>
+</div>
+</div>
+
+</main>
+</div>
+
+<script>
+const modules = document.querySelectorAll('.module');
+const navItems = document.querySelectorAll('.nav-item');
+
+function show(idx) {
+modules.forEach((m, i) => m.classList.toggle('visible', i === idx));
+navItems.forEach((n, i) => n.classList.toggle('active', i === idx));
+// scroll main to top
+document.querySelector('.main').scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
